@@ -1,0 +1,61 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://enemies/spitter.gd" id="1"]
+[ext_resource type="PackedScene" path="res://bullets/spit.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/shadow.png" id="3"]
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spitter_1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spitter_2.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spitter_3.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spitter_4.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spitter_5.png" id="9"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+
+[sub_resource type="SpriteFrames" id="s2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="s3"]
+radius = 13.0
+
+[node name="Spitter" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+bullet = ExtResource("2")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.4)
+texture = ExtResource("3")
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+material = SubResource("s1")
+sprite_frames = SubResource("s2")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("s3")
+
+

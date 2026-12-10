@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ca16ixu1w7lbx"]
+
+[ext_resource type="Script" uid="uid://bwhbwncnvqltx" path="res://game/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ga8u4bx0cqs7" path="res://defend/defend_arena.tscn" id="2_82xsv"]
+[ext_resource type="Script" uid="uid://cvwcnn0agrkn7" path="res://game/music.gd" id="3"]
+[ext_resource type="AudioStream" uid="uid://b1wku7w48bc8v" path="res://assets/music/menu.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://bpfemqirf3d40" path="res://assets/music/battle.wav" id="5"]
+[ext_resource type="Script" uid="uid://b7ucslyy5pdve" path="res://ui/menu_background.gd" id="6"]
+[ext_resource type="Texture2D" uid="uid://cusixb70r8sts" path="res://assets/ui/backdrop.png" id="7"]
+[ext_resource type="Shader" uid="uid://bcsvvdpshqcu" path="res://shaders/swirl.gdshader" id="8"]
+[ext_resource type="Texture2D" uid="uid://cqiyyid0fcfw1" path="res://assets/ui/spiral.png" id="9"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://ui/story.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://ui/title.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://ui/unlocks.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://ui/hero_select.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://ui/perk_select.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://ui/game_over.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://ui/stage_map.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://ui/loop_win.tscn" id="18"]
+[ext_resource type="Script" uid="uid://wl4lu7hj0ta3" path="res://ui/menu_crosshair.gd" id="19"]
+[ext_resource type="Texture2D" uid="uid://doi70sep5ihrn" path="res://assets/ui/crosshair.png" id="20"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+shader = ExtResource("8")
+shader_parameter/twist = -1.75
+
+[node name="Main" type="Node" unique_id=1678190994]
+script = ExtResource("1")
+arena_scene = ExtResource("2_82xsv")
+
+[node name="Music" type="Node" parent="." unique_id=1223094691]
+script = ExtResource("3")
+
+[node name="Menu" type="AudioStreamPlayer" parent="Music" unique_id=1464031284]
+stream = ExtResource("4")
+
+[node name="Battle" type="AudioStreamPlayer" parent="Music" unique_id=2073238835]
+stream = ExtResource("5")
+
+[node name="MenuBackground" type="CanvasLayer" parent="." unique_id=1120599691]
+layer = -5
+script = ExtResource("6")
+
+[node name="Backdrop" type="Sprite2D" parent="MenuBackground" unique_id=355087706]
+texture_filter = 2
+position = Vector2(221, 180)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7")
+
+[node name="Spiral" type="Sprite2D" parent="MenuBackground" unique_id=1656868824]
+modulate = Color(1, 1, 1, 0.3)
+material = SubResource("s1")
+position = Vector2(240, 180)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("9")
+
+[node name="World" type="Node2D" parent="." unique_id=1167306772]
+
+[node name="HUD" parent="." unique_id=1551709033 instance=ExtResource("10")]
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=65580786]
+layer = 10
+
+[node name="Story" parent="Screens" unique_id=1472956916 instance=ExtResource("11")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" parent="Screens" unique_id=2099263068 instance=ExtResource("12")]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Unlocks" parent="Screens" unique_id=1719315525 instance=ExtResource("13")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeroSelect" parent="Screens" unique_id=742313657 instance=ExtResource("14")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PerkSelect" parent="Screens" unique_id=2047910664 instance=ExtResource("15")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOver" parent="Screens" unique_id=973294779 instance=ExtResource("16")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageMap" parent="Screens" unique_id=1101585900 instance=ExtResource("17")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoopWin" parent="Screens" unique_id=1392190222 instance=ExtResource("18")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Banners" type="CanvasLayer" parent="." unique_id=489064147]
+layer = 15
+
+[node name="MenuCrosshair" type="CanvasLayer" parent="." unique_id=503874700]
+layer = 20
+script = ExtResource("19")
+
+[node name="Crosshair" type="Sprite2D" parent="MenuCrosshair" unique_id=42369521]
+texture = ExtResource("20")

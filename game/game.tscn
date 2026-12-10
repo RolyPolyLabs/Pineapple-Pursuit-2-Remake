@@ -1,0 +1,62 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Script" path="res://game/game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://stages/1_sandy_shore.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://stages/2_jungle_road.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://stages/3_dark_dungeon.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://stages/4_frozen_glacier.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://stages/5_cyber_city.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://stages/6_underworld.tscn" id="7"]
+[ext_resource type="Resource" path="res://heroes/fresh.tres" id="8"]
+[ext_resource type="Resource" path="res://heroes/strawbs.tres" id="9"]
+[ext_resource type="Resource" path="res://heroes/piney.tres" id="10"]
+[ext_resource type="Resource" path="res://heroes/ninja.tres" id="11"]
+[ext_resource type="Resource" path="res://heroes/knight.tres" id="12"]
+[ext_resource type="Resource" path="res://heroes/robo.tres" id="13"]
+[ext_resource type="Resource" path="res://heroes/skelly.tres" id="14"]
+[ext_resource type="Resource" path="res://heroes/pengi.tres" id="15"]
+[ext_resource type="Resource" path="res://heroes/demon.tres" id="16"]
+[ext_resource type="Resource" path="res://heroes/unicorn.tres" id="17"]
+[ext_resource type="Script" path="res://game/hero_data.gd" id="18"]
+[ext_resource type="Resource" path="res://perks/lucky_heart.tres" id="19"]
+[ext_resource type="Resource" path="res://perks/move_faster.tres" id="20"]
+[ext_resource type="Resource" path="res://perks/faster_dash.tres" id="21"]
+[ext_resource type="Resource" path="res://perks/extra_heart.tres" id="22"]
+[ext_resource type="Resource" path="res://perks/shoot_faster.tres" id="23"]
+[ext_resource type="Resource" path="res://perks/powerup_start.tres" id="24"]
+[ext_resource type="Resource" path="res://perks/laser_bullet.tres" id="25"]
+[ext_resource type="Resource" path="res://perks/longer_powerups.tres" id="26"]
+[ext_resource type="Resource" path="res://perks/explode_when_hurt.tres" id="27"]
+[ext_resource type="Resource" path="res://perks/vampire.tres" id="28"]
+[ext_resource type="Script" path="res://game/perk_data.gd" id="29"]
+[ext_resource type="Resource" path="res://powerups/score_bonus.tres" id="30"]
+[ext_resource type="Resource" path="res://powerups/magnet.tres" id="31"]
+[ext_resource type="Resource" path="res://powerups/invincible.tres" id="32"]
+[ext_resource type="Resource" path="res://powerups/saw_blade.tres" id="33"]
+[ext_resource type="Resource" path="res://powerups/triple_shot.tres" id="34"]
+[ext_resource type="Script" path="res://game/powerup_data.gd" id="35"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_1.tscn" id="36"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_2.tscn" id="37"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_3.tscn" id="38"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_4.tscn" id="39"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_5.tscn" id="40"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_6.tscn" id="41"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_7.tscn" id="42"]
+[ext_resource type="PackedScene" path="res://spike_layouts/layout_8.tscn" id="43"]
+[ext_resource type="Resource" path="res://weapons/pistol.tres" id="44"]
+[ext_resource type="Texture2D" path="res://assets/ui/banners/new_unlock.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/ui/banners/stage_clear.png" id="46"]
+
+
+[node name="Game" type="Node"]
+script = ExtResource("1")
+stages = Array[PackedScene]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")])
+heroes = Array[ExtResource("18")]([ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17")])
+perks = Array[ExtResource("29")]([ExtResource("19"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27"), ExtResource("28")])
+star_powerups = Array[ExtResource("35")]([ExtResource("30"), ExtResource("31"), ExtResource("32"), ExtResource("33"), ExtResource("34")])
+spike_layouts = Array[PackedScene]([ExtResource("36"), ExtResource("37"), ExtResource("38"), ExtResource("39"), ExtResource("40"), ExtResource("41"), ExtResource("42"), ExtResource("43")])
+starting_weapon = ExtResource("44")
+new_unlock_banner = ExtResource("45")
+stage_clear_banner = ExtResource("46")
+
+

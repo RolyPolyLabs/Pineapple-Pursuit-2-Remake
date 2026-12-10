@@ -1,0 +1,44 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://ui/stage_map.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/dot_done.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/dot_next.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/dot_final.png" id="4"]
+[ext_resource type="SpriteFrames" path="res://heroes/fresh_frames.tres" id="5"]
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/continue.png" id="7"]
+[ext_resource type="Script" path="res://ui/menu_button.gd" id="8"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("6")
+
+[node name="StageMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+dot_done = ExtResource("2")
+dot_next = ExtResource("3")
+dot_final = ExtResource("4")
+
+[node name="Dots" type="Node2D" parent="."]
+position = Vector2(240, 188)
+
+[node name="Hero" type="AnimatedSprite2D" parent="."]
+position = Vector2(240, 116)
+sprite_frames = ExtResource("5")
+animation = &"idle"
+
+[node name="Continue" type="TextureButton" parent="."]
+material = SubResource("s1")
+offset_left = 173.0
+offset_top = 230.0
+offset_right = 307.0
+offset_bottom = 258.0
+texture_normal = ExtResource("7")
+stretch_mode = 3
+script = ExtResource("8")
+
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]

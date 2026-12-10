@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="TileSet" path="res://spike_layouts/spikes.tres" id="1_xknvw"]
+
+[node name="Layout1" type="TileMapLayer"]
+y_sort_enabled = true
+position = Vector2(-240, -140)
+tile_map_data = PackedByteArray(0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_set = ExtResource("1_xknvw")

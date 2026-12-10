@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bfqvwmo5eqlqq"]
+
+[ext_resource type="Script" uid="uid://bnxhoat25aio1" path="res://bullets/saw.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cncbtrmpd065i" path="res://assets/bullets/saw.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="s1"]
+radius = 14.0
+
+[node name="Saw" type="Area2D" unique_id=1569031698 groups=["bullets"]]
+z_index = 5
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1")
+speed = 0.0
+reach = 500.0
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=278318973]
+texture_filter = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1557139968]
+shape = SubResource("s1")

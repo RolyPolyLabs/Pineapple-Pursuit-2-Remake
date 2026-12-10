@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart_full.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/heart_empty.png" id="3"]
+[ext_resource type="PackedScene" path="res://ui/banner.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/difficulty_chill.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/difficulty_normal.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/difficulty_hard.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/hurt.png" id="8"]
+[ext_resource type="FontFile" path="res://assets/fonts/score.fnt" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/stage_titles/sandy_shore.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/powerups/magnet.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/arrow.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/crosshair.png" id="13"]
+
+
+[node name="HUD" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1")
+heart_full = ExtResource("2")
+heart_empty = ExtResource("3")
+banner_scene = ExtResource("4")
+difficulty_pictures = Array[Texture2D]([ExtResource("5"), ExtResource("6"), ExtResource("7")])
+
+[node name="Hurt" type="TextureRect" parent="."]
+offset_left = -5.0
+offset_top = -7.0
+offset_right = 485.0
+offset_bottom = 367.0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("8")
+
+[node name="Hearts" type="HBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 116.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Heart" type="TextureRect" parent="Hearts"]
+custom_minimum_size = Vector2(36, 36)
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Difficulty" type="TextureRect" parent="."]
+offset_left = 16.0
+offset_top = 53.0
+offset_right = 64.0
+offset_bottom = 67.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+texture = ExtResource("6")
+
+[node name="Score" type="Label" parent="."]
+offset_left = 254.0
+offset_top = 12.0
+offset_right = 474.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("9")
+theme_override_font_sizes/font_size = 26
+text = "0/20$"
+horizontal_alignment = 2
+vertical_alignment = 1
+pivot_offset = Vector2(220, 18)
+
+[node name="StageTitle" type="TextureRect" parent="."]
+offset_left = 150.0
+offset_top = 31.0
+offset_right = 330.0
+offset_bottom = 49.0
+mouse_filter = 2
+texture = ExtResource("10")
+stretch_mode = 3
+
+[node name="Powerups" type="HBoxContainer" parent="."]
+offset_left = 90.0
+offset_top = 304.0
+offset_right = 390.0
+offset_bottom = 336.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="Icon" type="TextureRect" parent="Powerups"]
+visible = false
+custom_minimum_size = Vector2(30, 30)
+mouse_filter = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Arrow" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("12")
+
+[node name="Crosshair" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("13")
+
+

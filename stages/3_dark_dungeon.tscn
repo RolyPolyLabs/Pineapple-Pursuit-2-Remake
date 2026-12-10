@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_spawn.gd" id="1"]
+[ext_resource type="PackedScene" path="res://enemies/bomb.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://enemies/spitter.tscn" id="3"]
+[ext_resource type="Script" path="res://stages/stage.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/stage_titles/dark_dungeon.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/stages/dark_dungeon.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/stages/torch_light.png" id="7"]
+[ext_resource type="Script" path="res://stages/torch_light.gd" id="8"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("1")
+enemy = ExtResource("2")
+weight = 1.0
+limit = 3
+after_progress = 0.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("1")
+enemy = ExtResource("3")
+weight = 3.0
+limit = 4
+after_progress = 0.0
+
+[node name="DarkDungeon" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("4")
+title = ExtResource("5")
+enemies = Array[ExtResource("1")]([SubResource("s1"), SubResource("s2")])
+has_spikes = true
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -20
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("6")
+
+[node name="TorchLight" type="Sprite2D" parent="."]
+z_index = 30
+modulate = Color(1, 1, 1, 1)
+scale = Vector2(2, 2)
+texture_filter = 2
+texture = ExtResource("7")
+script = ExtResource("8")
+
+

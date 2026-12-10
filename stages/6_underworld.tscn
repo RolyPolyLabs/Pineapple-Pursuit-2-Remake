@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_spawn.gd" id="1"]
+[ext_resource type="PackedScene" path="res://enemies/flame_chomper.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://enemies/spitter.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://enemies/rocket.tscn" id="4"]
+[ext_resource type="Script" path="res://stages/stage.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/stage_titles/underworld.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/stages/underworld.png" id="7"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("1")
+enemy = ExtResource("2")
+weight = 2.0
+limit = 4
+after_progress = 0.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("1")
+enemy = ExtResource("3")
+weight = 2.0
+limit = 4
+after_progress = 0.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("1")
+enemy = ExtResource("4")
+weight = 2.0
+limit = 4
+after_progress = 0.4
+
+[node name="Underworld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("5")
+title = ExtResource("6")
+enemies = Array[ExtResource("1")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])
+has_spikes = true
+spike_style = 2
+enemy_speed = 1.15
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -20
+scale = Vector2(1, 1)
+texture_filter = 1
+texture = ExtResource("7")
+
+

@@ -1,0 +1,13 @@
+class_name WeaponData
+extends Resource
+## A gun.
+
+## Drawn pointing right.
+@export var texture: Texture2D
+@export var seconds_between_shots := 0.8
+## Degrees for each bullet in a shot. 0 is straight ahead, 180 is behind.
+@export var bullet_angles: Array[float] = [0.0]
+## Random wobble, in degrees.
+@export var wobble := 10.0
+## How hard shooting pushes the hero back.
+@export var kickback := 16.0

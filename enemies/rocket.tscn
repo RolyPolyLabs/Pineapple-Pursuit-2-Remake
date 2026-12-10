@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://enemies/rocket.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/target_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/target_2.png" id="3"]
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/rocket.png" id="5"]
+
+[sub_resource type="SpriteFrames" id="s1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="ShaderMaterial" id="s2"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+
+[sub_resource type="SpriteFrames" id="s3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="s4"]
+radius = 13.0
+
+[node name="Rocket" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+touch_hurts = false
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+z_index = -1
+sprite_frames = SubResource("s1")
+autoplay = "default"
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+material = SubResource("s2")
+sprite_frames = SubResource("s3")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("s4")
+
+

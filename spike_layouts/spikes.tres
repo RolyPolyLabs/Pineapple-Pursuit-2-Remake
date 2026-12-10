@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" format=3 uid="uid://3643txmw6gpq"]
+
+[ext_resource type="Texture2D" uid="uid://bk7llb7auj4fk" path="res://assets/stages/spikes.png" id="1"]
+
+[sub_resource type="TileSetAtlasSource" id="a"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(56, 56)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, 16, -18, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, 16, -18, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18, -12, 18, -12, 18, 16, -18, 16)
+
+[resource]
+tile_size = Vector2i(40, 40)
+physics_layer_0/collision_layer = 8
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("a")

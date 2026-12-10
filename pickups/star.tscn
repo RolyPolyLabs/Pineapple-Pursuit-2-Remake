@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://pickups/star.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/pickups/star.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pickups/star_left.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/pickups/star_right.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/pickups/star_happy.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/pickups/shadow.png" id="6"]
+
+
+[node name="Star" type="Node2D"]
+script = ExtResource("1")
+look_ahead = ExtResource("2")
+look_left = ExtResource("3")
+look_right = ExtResource("4")
+happy = ExtResource("5")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("6")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+

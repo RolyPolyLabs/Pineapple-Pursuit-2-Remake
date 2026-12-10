@@ -1,0 +1,100 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://ui/perk_select.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/perk_button.tscn" id="2"]
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/glow.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/choose_perks.png" id="5"]
+[ext_resource type="FontFile" path="res://assets/fonts/quarky.fnt" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/play.png" id="7"]
+[ext_resource type="Script" path="res://ui/menu_button.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/back.png" id="9"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+shader = ExtResource("3")
+shader_parameter/brightness = 1.0
+
+[sub_resource type="ShaderMaterial" id="s2"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[sub_resource type="ShaderMaterial" id="s3"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[node name="PerkSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+perk_button = ExtResource("2")
+
+[node name="Glow" type="TextureRect" parent="."]
+offset_left = 28.0
+offset_top = 122.0
+offset_right = 452.0
+offset_bottom = 238.0
+pivot_offset = Vector2(212, 58)
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.14)
+material = SubResource("s1")
+
+[node name="Heading" type="TextureRect" parent="."]
+offset_left = 120.0
+offset_top = 47.0
+offset_right = 360.0
+offset_bottom = 73.0
+pivot_offset = Vector2(120, 13)
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 90.0
+offset_right = 470.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 16
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="."]
+offset_left = 132.5
+offset_top = 135.0
+offset_right = 347.5
+offset_bottom = 225.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 5
+
+[node name="Play" type="TextureButton" parent="."]
+material = SubResource("s2")
+offset_left = 202.0
+offset_top = 277.0
+offset_right = 278.0
+offset_bottom = 303.0
+texture_normal = ExtResource("7")
+stretch_mode = 3
+script = ExtResource("8")
+
+[node name="Back" type="TextureButton" parent="."]
+material = SubResource("s3")
+offset_left = 201.0
+offset_top = 306.0
+offset_right = 279.0
+offset_bottom = 334.0
+texture_normal = ExtResource("9")
+stretch_mode = 3
+script = ExtResource("8")
+rainbow = false
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

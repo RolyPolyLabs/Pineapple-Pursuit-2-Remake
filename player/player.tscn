@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://br5e3too0qlrk"]
+
+[ext_resource type="Script" uid="uid://bnxuquq0f3dem" path="res://player/player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://bullets/bullet.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://bullets/enemy_bullet.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bfqvwmo5eqlqq" path="res://bullets/saw.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://cgv1cw1i6racg" path="res://assets/heroes/shadow.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://c0ieqacih8kt8" path="res://assets/effects/magnet.png" id="6"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="7"]
+[ext_resource type="SpriteFrames" path="res://heroes/fresh_frames.tres" id="8"]
+[ext_resource type="Texture2D" uid="uid://cx1rryo5e788" path="res://assets/weapons/pistol.png" id="9"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("7")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="CircleShape2D" id="s2"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="s3"]
+radius = 9.0
+
+[node name="Player" type="CharacterBody2D" unique_id=672722538]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1")
+bullet_scene = ExtResource("2")
+enemy_bullet_scene = ExtResource("3")
+saw_scene = ExtResource("4")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1684244191]
+modulate = Color(1, 1, 1, 0.4)
+z_index = -1
+texture = ExtResource("5")
+
+[node name="Magnet" type="Sprite2D" parent="." unique_id=230815000]
+modulate = Color(1, 1, 1, 0.4)
+texture_filter = 2
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("6")
+
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=972505780]
+material = SubResource("s1")
+sprite_frames = ExtResource("8")
+animation = &"idle"
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=1769888937]
+texture = ExtResource("9")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1622958112]
+shape = SubResource("s2")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2065827861]
+collision_layer = 2
+collision_mask = 12
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1001599032]
+shape = SubResource("s3")

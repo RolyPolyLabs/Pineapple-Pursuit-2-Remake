@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ga8u4bx0cqs7"]
+
+[ext_resource type="PackedScene" path="res://arena/arena.tscn" id="1_cesbw"]
+[ext_resource type="Script" uid="uid://cn8xqre120thi" path="res://defend/defend_arena.gd" id="2_2wghs"]
+[ext_resource type="PackedScene" uid="uid://n8mrvxuhx675" path="res://defend/guard_pineapple.tscn" id="3_0x2ik"]
+
+[node name="Arena" unique_id=1776540115 instance=ExtResource("1_cesbw")]
+script = ExtResource("2_2wghs")
+speed_boost = 1.2
+enemies_from_both_sides = true
+first_wave_size = 4
+extra_per_wave = 2
+seconds_between_enemies = 1.0
+seconds_between_waves = 3.0
+enemies_ignore_hero = true
+
+[node name="GuardPineapple" parent="Entities" index="0" unique_id=1298261266 instance=ExtResource("3_0x2ik")]
+position = Vector2(68, 0)
+
+[node name="GuardPineapple2" parent="Entities" index="1" unique_id=58223158 instance=ExtResource("3_0x2ik")]
+position = Vector2(0, -49)
+
+[node name="GuardPineapple3" parent="Entities" index="2" unique_id=342939089 instance=ExtResource("3_0x2ik")]
+position = Vector2(-59, 0)

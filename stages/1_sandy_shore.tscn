@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_spawn.gd" id="1"]
+[ext_resource type="PackedScene" path="res://enemies/chomper.tscn" id="2"]
+[ext_resource type="Script" path="res://stages/stage.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/stage_titles/sandy_shore.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/stages/sandy_shore.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/stages/boat.png" id="6"]
+[ext_resource type="PackedScene" path="res://stages/beach_ball.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://stages/palm.tscn" id="8"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("1")
+enemy = ExtResource("2")
+weight = 1.0
+limit = 2
+after_progress = 0.0
+
+[node name="SandyShore" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("3")
+title = ExtResource("4")
+enemies = Array[ExtResource("1")]([SubResource("s1")])
+enemies_only_from_right = true
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -20
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("5")
+
+[node name="Boat" type="Sprite2D" parent="."]
+position = Vector2(-230, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6")
+
+[node name="BeachBall" parent="." instance=ExtResource("7")]
+position = Vector2(170, 80)
+
+[node name="Palm1" parent="." instance=ExtResource("8")]
+position = Vector2(220, 160)
+
+[node name="Palm2" parent="." instance=ExtResource("8")]
+position = Vector2(240, 0)
+
+[node name="Palm3" parent="." instance=ExtResource("8")]
+position = Vector2(220, -100)
+
+

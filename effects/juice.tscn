@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/juice.png" id="1"]
+[ext_resource type="Script" path="res://effects/floating.gd" id="2"]
+
+
+[node name="Juice" type="Sprite2D"]
+texture = ExtResource("1")
+script = ExtResource("2")
+steps = 59
+drift = Vector2(0, 0)
+fade = true
+
+

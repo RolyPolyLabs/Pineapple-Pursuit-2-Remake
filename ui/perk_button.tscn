@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/perks/lucky_heart.png" id="2"]
+[ext_resource type="Script" path="res://ui/perk_button.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/perks/locked.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("1")
+
+[node name="PerkButton" type="TextureButton"]
+custom_minimum_size = Vector2(43, 45)
+material = SubResource("s1")
+stretch_mode = 3
+texture_normal = ExtResource("2")
+script = ExtResource("3")
+locked = ExtResource("4")
+
+
