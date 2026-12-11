@@ -1,24 +1,54 @@
 [gd_scene format=3 uid="uid://ga8u4bx0cqs7"]
 
-[ext_resource type="PackedScene" path="res://arena/arena.tscn" id="1_cesbw"]
+[ext_resource type="PackedScene" uid="uid://wjddddrvckyq" path="res://arena/arena.tscn" id="1_cesbw"]
 [ext_resource type="Script" uid="uid://cn8xqre120thi" path="res://defend/defend_arena.gd" id="2_2wghs"]
 [ext_resource type="PackedScene" uid="uid://n8mrvxuhx675" path="res://defend/guard_pineapple.tscn" id="3_0x2ik"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="4_t5a7a"]
 
 [node name="Arena" unique_id=1776540115 instance=ExtResource("1_cesbw")]
 script = ExtResource("2_2wghs")
 speed_boost = 1.2
 enemies_from_both_sides = true
 first_wave_size = 4
+speed_up_per_wave = 1.05
+max_speed = 2.0
 extra_per_wave = 2
-seconds_between_enemies = 1.0
+seconds_between_enemies = 0.5
 seconds_between_waves = 3.0
 enemies_ignore_hero = true
+show_score = false
 
-[node name="GuardPineapple" parent="Entities" index="0" unique_id=1298261266 instance=ExtResource("3_0x2ik")]
+[node name="GuardPineapple" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="0" unique_id=1298261266 instance=ExtResource("3_0x2ik")]
 position = Vector2(68, 0)
 
-[node name="GuardPineapple2" parent="Entities" index="1" unique_id=58223158 instance=ExtResource("3_0x2ik")]
+[node name="GuardPineapple2" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="1" unique_id=58223158 instance=ExtResource("3_0x2ik")]
 position = Vector2(0, -49)
 
-[node name="GuardPineapple3" parent="Entities" index="2" unique_id=342939089 instance=ExtResource("3_0x2ik")]
+[node name="GuardPineapple3" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="2" unique_id=342939089 instance=ExtResource("3_0x2ik")]
 position = Vector2(-59, 0)
+
+[node name="Player" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="3" unique_id=1772967599]
+full_mouse_aim = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="8" unique_id=755461924]
+layer = 6
+
+[node name="WaveLabel" type="Label" parent="CanvasLayer" index="0" unique_id=637095213]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -51.0
+offset_top = 80.0
+offset_right = 51.0
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5803922)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_t5a7a")
+theme_override_font_sizes/font_size = 20
+text = "wave 1"
+horizontal_alignment = 1

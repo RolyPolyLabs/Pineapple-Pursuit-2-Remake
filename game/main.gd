@@ -2,6 +2,7 @@ extends Node
 ## Shows one screen at a time and starts stages.
 
 @export var arena_scene: PackedScene
+@export var defend_arena_scene: PackedScene
 @onready var screens: CanvasLayer = $Screens
 @onready var hud: CanvasLayer = $HUD
 var screen := ""
@@ -26,7 +27,8 @@ func start_run() -> void:
 
 func start_stage() -> void:
 	close_arena()
-	var a: Arena = arena_scene.instantiate()
+	var scene = defend_arena_scene if Game.defend_mode else arena_scene
+	var a: Arena = scene.instantiate()
 	a.finished.connect(_on_stage_finished, CONNECT_DEFERRED)
 	a.player_died.connect(_on_player_died)
 	$World.add_child(a)

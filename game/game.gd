@@ -43,6 +43,8 @@ var total_stages := 0
 var cleared_without_damage := false
 var found_secret := false
 var best_score := 0
+var best_wave := 0
+var defend_mode := false
 
 # Current run
 var stage_number := 1

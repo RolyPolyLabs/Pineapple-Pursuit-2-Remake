@@ -1,12 +1,8 @@
-[gd_resource type="Resource" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bynnly5h2anug"]
 
-[ext_resource type="Script" path="res://game/weapon_data.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/weapons/pistol.png" id="2"]
+[ext_resource type="Script" uid="uid://63do8vxmbdd2" path="res://game/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cx1rryo5e788" path="res://assets/weapons/pistol.png" id="2"]
 
 [resource]
 script = ExtResource("1")
 texture = ExtResource("2")
-seconds_between_shots = 0.8
-bullet_angles = Array[float]([0.0])
-wobble = 10.0
-kickback = 16.0

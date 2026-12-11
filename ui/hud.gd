@@ -34,7 +34,7 @@ func _physics_process(_delta: float) -> void:
 	_steps += 1
 	var player = Game.arena.player
 	_draw_hearts()
-	score.visible = _steps > 60
+	score.visible = _steps > 60 and Game.arena.show_score
 	score.text = "%d/%d$" % [Game.score, Game.goal]
 	_pulse *= 0.7
 	score.scale = Vector2.ONE * (1.0 + _pulse)

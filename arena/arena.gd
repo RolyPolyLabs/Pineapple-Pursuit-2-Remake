@@ -15,6 +15,7 @@ enum State { PLAYING, CLEARED, DYING, OVER }
 @export_group("Enemies")
 ## On: enemies ignore the hero and only go for guarded pineapples.
 @export var enemies_ignore_hero := false
+@export var show_score := false
 @export var max_enemies := 15
 @export var max_pineapples := 3
 @export_group("Seconds between enemies (shortest, longest)")

@@ -1,13 +1,19 @@
+class_name DefendArena
 extends Arena
 @export_group("Waves")
 ## 1.2 means 20% faster than in the normal game.
 @export var speed_boost := 1.2
 @export var enemies_from_both_sides := true
 @export var first_wave_size := 4
+## Each new wave multiplies enemy speed by this. 1.05 means 5% faster.
+@export var speed_up_per_wave := 1.05
+## Enemies never go faster than this. 2.0 means double normal speed.
+@export var max_speed := 2.0
 ## Extra enemies each wave.
 @export var extra_per_wave := 2
-@export var seconds_between_enemies := 1.0
+@export var seconds_between_enemies := .5
 @export var seconds_between_waves := 3.0
+
 
 var wave := 0
 ## Enemies still to come this wave.
@@ -21,10 +27,20 @@ func _ready() -> void:
 		stage.enemies_only_from_right = false
 func _on_pineapple_timer_timeout() -> void:
 	pass
+
 func _start_wave() -> void:
 	wave += 1
+	Game.best_wave = maxi(Game.best_wave, wave)
+	if wave > 1:
+		stage.enemy_speed = minf(stage.enemy_speed * speed_up_per_wave, max_speed)
 	to_send = first_wave_size + (wave - 1) * extra_per_wave
 	print("Wave ", wave, ": ", to_send, " enemies")
+	$CanvasLayer/WaveLabel.text = "wave %d" % wave
+	var label = $CanvasLayer/WaveLabel
+	var fade = create_tween()
+	fade.tween_property(label, "modulate:a", 1.0, 0.5)
+	fade.tween_interval(1.5)
+	fade.tween_property(label, "modulate:a", 0.0, 0.5)
 
 func _on_enemy_timer_timeout() -> void:
 	var count = get_tree().get_node_count_in_group("enemies")
@@ -46,3 +62,7 @@ func _send_enemy() -> void:
 	enemy.position = enemy.start_position()
 	entities.add_child(enemy)
 	to_send -= 1
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if is_playing() and get_tree().get_node_count_in_group("guarded") == 0:
+		lose()

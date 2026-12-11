@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cyoyvb7v3nqan"]
+
+[ext_resource type="Script" uid="uid://lsl24qnwxid6" path="res://ui/mode_select.gd" id="1_3enkm"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="3"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="4"]
+[ext_resource type="Texture2D" uid="uid://bvc8jvusk8p33" path="res://assets/ui/buttons/back.png" id="5"]
+[ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="6"]
+[ext_resource type="Texture2D" uid="uid://bo6apnkgj2e20" path="res://assets/ui/modes/Classic mode thumbnail.png" id="6_3enkm"]
+[ext_resource type="Texture2D" uid="uid://ticr5sfe68f3" path="res://assets/ui/modes/Defend mode thumbnail.png" id="7_o01sy"]
+[ext_resource type="Texture2D" uid="uid://be3ktkfe1c22o" path="res://assets/ui/buttons/play.png" id="8_ul26n"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4khr"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[node name="ModeSelect" type="Control" unique_id=1854014067]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3enkm")
+
+[node name="Label" type="Label" parent="." unique_id=1451205958]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 470.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 20
+text = "Mode Select"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="TextureButton" parent="." unique_id=1303658078]
+material = SubResource("s1")
+layout_mode = 0
+offset_left = 9.0
+offset_top = 322.0
+offset_right = 87.0
+offset_bottom = 350.0
+texture_normal = ExtResource("5")
+stretch_mode = 3
+script = ExtResource("6")
+
+[node name="Modes" type="Node2D" parent="." unique_id=280026152]
+position = Vector2(240, 161)
+
+[node name="Classic" type="Node2D" parent="Modes" unique_id=1751302328]
+
+[node name="Sprite2D" type="Sprite2D" parent="Modes/Classic" unique_id=947970770]
+position = Vector2(0, -16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_3enkm")
+
+[node name="Game Name" type="Label" parent="Modes/Classic" unique_id=1270529588]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 87.5
+offset_right = 192.0
+offset_bottom = 136.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+text = "Classic
+"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Modes/Classic" unique_id=40288777]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = 109.5
+offset_right = 340.0
+offset_bottom = 158.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 11
+text = "Collect all the pineapples across every dimension."
+horizontal_alignment = 1
+
+[node name="Defend" type="Node2D" parent="Modes" unique_id=1586344935]
+
+[node name="Sprite2D" type="Sprite2D" parent="Modes/Defend" unique_id=824860426]
+position = Vector2(0, -16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_o01sy")
+
+[node name="Game Name" type="Label" parent="Modes/Defend" unique_id=1826961850]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 87.5
+offset_right = 192.0
+offset_bottom = 136.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+text = "Pineapple Defense
+"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Modes/Defend" unique_id=1309348098]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = 109.5
+offset_right = 340.0
+offset_bottom = 158.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 11
+text = "Defend your pineapples againts hordes of enemies"
+horizontal_alignment = 1
+
+[node name="Play" type="TextureButton" parent="." unique_id=1937830481]
+material = SubResource("ShaderMaterial_s4khr")
+layout_mode = 0
+offset_left = 202.0
+offset_top = 282.0
+offset_right = 278.0
+offset_bottom = 308.0
+texture_normal = ExtResource("8_ul26n")
+stretch_mode = 3
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

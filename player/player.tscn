@@ -27,6 +27,7 @@ radius = 9.0
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1")
+full_mouse_aim = false
 bullet_scene = ExtResource("2")
 enemy_bullet_scene = ExtResource("3")
 saw_scene = ExtResource("4")

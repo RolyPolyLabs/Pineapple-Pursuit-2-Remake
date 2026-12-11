@@ -146,7 +146,8 @@ func _shoot() -> void:
 		var dir = aim.rotated(deg_to_rad(angle))
 		add_bullet(bullet_scene, position + run + dir * 24.0, dir.rotated(deg_to_rad(randf_range(-weapon.wobble, weapon.wobble))))
 	knock -= aim * weapon.kickback
-	_gun_kick += 24.0
+	_gun_kick += weapon.gun_slide
+	_gun_kick = minf(_gun_kick + weapon.gun_slide, 24.0)
 	_shoot_wait = weapon.seconds_between_shots * (0.7 if Game.has_perk(&"shoot_faster") else 1.0)
 
 func add_bullet(scene: PackedScene, at: Vector2, dir: Vector2) -> void:
@@ -247,6 +248,7 @@ func kick_fallen() -> void:
 # --- Looks -------------------------------------------------------------------
 
 func _draw_hero(alive: bool) -> void:
+	gun.offset = Vector2(weapon.hold_forward, 0)
 	var shielded = has_powerup(&"invincible")
 	body.position.y = -height
 	body.flip_h = facing < 0

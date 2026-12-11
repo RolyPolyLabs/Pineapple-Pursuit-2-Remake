@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ca16ixu1w7lbx"]
 
 [ext_resource type="Script" uid="uid://bwhbwncnvqltx" path="res://game/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://wjddddrvckyq" path="res://arena/arena.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://ga8u4bx0cqs7" path="res://defend/defend_arena.tscn" id="2_82xsv"]
 [ext_resource type="Script" uid="uid://cvwcnn0agrkn7" path="res://game/music.gd" id="3"]
 [ext_resource type="AudioStream" uid="uid://b1wku7w48bc8v" path="res://assets/music/menu.wav" id="4"]
@@ -11,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cqiyyid0fcfw1" path="res://assets/ui/spiral.png" id="9"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://ui/story.tscn" id="11"]
-[ext_resource type="PackedScene" path="res://ui/title.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://chm3xuyv1bkgr" path="res://ui/title.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://ui/unlocks.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://ui/hero_select.tscn" id="14"]
 [ext_resource type="PackedScene" path="res://ui/perk_select.tscn" id="15"]
@@ -20,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://ui/loop_win.tscn" id="18"]
 [ext_resource type="Script" uid="uid://wl4lu7hj0ta3" path="res://ui/menu_crosshair.gd" id="19"]
 [ext_resource type="Texture2D" uid="uid://doi70sep5ihrn" path="res://assets/ui/crosshair.png" id="20"]
+[ext_resource type="PackedScene" uid="uid://cyoyvb7v3nqan" path="res://ui/mode_select.tscn" id="20_ryguw"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 shader = ExtResource("8")
@@ -27,7 +29,8 @@ shader_parameter/twist = -1.75
 
 [node name="Main" type="Node" unique_id=1678190994]
 script = ExtResource("1")
-arena_scene = ExtResource("2_82xsv")
+arena_scene = ExtResource("2")
+defend_arena_scene = ExtResource("2_82xsv")
 
 [node name="Music" type="Node" parent="." unique_id=1223094691]
 script = ExtResource("3")
@@ -68,8 +71,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Title" parent="Screens" unique_id=2099263068 instance=ExtResource("12")]
-grow_horizontal = 2
-grow_vertical = 2
+visible = false
 
 [node name="Unlocks" parent="Screens" unique_id=1719315525 instance=ExtResource("13")]
 visible = false
@@ -100,6 +102,8 @@ grow_vertical = 2
 visible = false
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ModeSelect" parent="Screens" unique_id=1854014067 instance=ExtResource("20_ryguw")]
 
 [node name="Banners" type="CanvasLayer" parent="." unique_id=489064147]
 layer = 15

@@ -2,19 +2,28 @@ extends Screen
 
 var _shown := 0.0
 var _last := 0
+var _total := 0
+var _end := "$"
 
 func _on_open() -> void:
 	_shown = 0.0
 	_last = 0
-	$Best.text = "best:%d" % Game.best_score
+	if Game.arena is DefendArena:
+		_total = Game.arena.wave
+		_end = ""
+		$Best.text = "best wave:%d" % Game.best_wave
+	else:
+		_total = Game.run_score
+		_end = "$"
+		$Best.text = "best:%d" % Game.best_score
 
 func _physics_process(_delta: float) -> void:
 	_shown += (1.0 - _shown) * 0.1
-	var n = roundi(Game.run_score * _shown)
+	var n = roundi(_total * _shown)
 	if n != _last:
 		_last = n
 		Sfx.play("squish_1")
-	$Score.text = "%d$" % n
+	$Score.text = "%d%s" % [n, _end]
 	$Heading.rotation = sin(Time.get_ticks_msec() / 400.0) * 0.02
 
 func _gui_input(event: InputEvent) -> void:

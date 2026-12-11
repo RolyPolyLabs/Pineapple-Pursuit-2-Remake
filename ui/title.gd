@@ -6,7 +6,7 @@ func _process(_delta: float) -> void:
 	$Logo.rotation = sin(t * 2.0) * 0.01
 
 func _on_play_pressed() -> void:
-	main.go_to("HeroSelect")
+	main.go_to("ModeSelect")
 
 func _on_unlocks_pressed() -> void:
 	main.go_to("Unlocks")
