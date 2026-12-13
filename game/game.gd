@@ -43,7 +43,8 @@ var total_stages := 0
 var cleared_without_damage := false
 var found_secret := false
 var best_score := 0
-var best_wave := 0
+## Best wave reached in each mode, by mode name.
+var best_waves := {}
 ## "Classic", "Defend" or "LastStand": the name of the chosen carousel card.
 var mode := "Classic"
 # Current run
@@ -65,6 +66,7 @@ func _ready() -> void:
 		if h.unlock == HeroData.Unlock.FREE:
 			unlocked.append(h)
 	hero = unlocked[0]
+	load_game()
 
 func start_run() -> void:
 	stage_number = 1
@@ -123,7 +125,66 @@ func unlock_hero(h: HeroData) -> void:
 	ready_to_unlock.erase(h)
 	if not h in unlocked:
 		unlocked.append(h)
+	save_game()
 
 ## Pop-up text. (0, 0) is the middle of the screen.
 func show_banner(texture: Texture2D, at := Vector2.ZERO) -> void:
 	banner_requested.emit(texture, at)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		save_game()
+
+# --- Saving ------------------------------------------------------------------
+
+const SAVE_PATH = "user://save.cfg"
+
+func save_game() -> void:
+	var f = ConfigFile.new()
+	f.set_value("progress", "total_pineapples", total_pineapples)
+	f.set_value("progress", "total_enemies", total_enemies)
+	f.set_value("progress", "total_stars", total_stars)
+	f.set_value("progress", "total_stages", total_stages)
+	f.set_value("progress", "cleared_without_damage", cleared_without_damage)
+	f.set_value("progress", "found_secret", found_secret)
+	f.set_value("progress", "unlocked", _paths(unlocked))
+	f.set_value("progress", "ready_to_unlock", _paths(ready_to_unlock))
+	f.set_value("records", "best_score", best_score)
+	f.set_value("records", "best_waves", best_waves)
+	f.set_value("choices", "hero", hero.resource_path)
+	f.set_value("choices", "difficulty", difficulty)
+	f.save(SAVE_PATH)
+
+func load_game() -> void:
+	var f = ConfigFile.new()
+	if f.load(SAVE_PATH) != OK:
+		return  # Nothing saved yet: first time playing.
+	total_pineapples = f.get_value("progress", "total_pineapples", 0)
+	total_enemies = f.get_value("progress", "total_enemies", 0)
+	total_stars = f.get_value("progress", "total_stars", 0)
+	total_stages = f.get_value("progress", "total_stages", 0)
+	cleared_without_damage = f.get_value("progress", "cleared_without_damage", false)
+	found_secret = f.get_value("progress", "found_secret", false)
+	for path in f.get_value("progress", "unlocked", []):
+		var h = _hero_from_path(path)
+		if h and not h in unlocked:
+			unlocked.append(h)
+	for path in f.get_value("progress", "ready_to_unlock", []):
+		var h = _hero_from_path(path)
+		if h and not h in unlocked and not h in ready_to_unlock:
+			ready_to_unlock.append(h)
+	best_score = f.get_value("records", "best_score", 0)
+	best_waves = f.get_value("records", "best_waves", {})
+	var chosen = _hero_from_path(f.get_value("choices", "hero", ""))
+	if chosen in unlocked:
+		hero = chosen
+	difficulty = f.get_value("choices", "difficulty", difficulty)
+
+## Heroes are saved as their file paths, like "res://heroes/piney.tres".
+func _paths(list: Array[HeroData]) -> Array:
+	return list.map(func(h): return h.resource_path)
+
+func _hero_from_path(path: String) -> HeroData:
+	for h in heroes:
+		if h.resource_path == path:
+			return h
+	return null

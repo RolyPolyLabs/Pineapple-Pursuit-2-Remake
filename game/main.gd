@@ -58,7 +58,9 @@ func _on_stage_finished() -> void:
 	Game.next_stage()
 	close_arena()
 	go_to("LoopWin" if looped else "StageMap")
+	Game.save_game()
 
 func _on_player_died() -> void:
 	hud.hide()
 	go_to("GameOver")
+	Game.save_game()

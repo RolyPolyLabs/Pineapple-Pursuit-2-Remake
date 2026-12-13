@@ -11,7 +11,7 @@ func _on_open() -> void:
 	if Game.arena is DefendArena:
 		_total = Game.arena.wave
 		_end = ""
-		$Best.text = "best wave:%d" % Game.best_wave
+		$Best.text = "best wave:%d" % Game.best_waves.get(Game.mode, 0)
 	else:
 		_total = Game.run_score
 		_end = "$"

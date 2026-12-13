@@ -21,6 +21,7 @@ func _process(_delta: float) -> void:
 	$Heading.position.y = 46.0 + sin(Time.get_ticks_msec() / 350.0) * 3.0
 
 func _on_play_pressed() -> void:
+	Game.save_game()
 	main.start_run()
 
 func _on_back_pressed() -> void:

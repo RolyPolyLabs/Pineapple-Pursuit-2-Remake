@@ -48,7 +48,8 @@ func _physics_process(delta: float) -> void:
 
 func _start_wave() -> void:
 	wave += 1
-	Game.best_wave = maxi(Game.best_wave, wave)
+	var best = Game.best_waves.get(Game.mode, 0)
+	Game.best_waves[Game.mode] = maxi(best, wave)
 	if wave > 1:
 		stage.enemy_speed = minf(stage.enemy_speed * speed_up_per_wave, max_speed)
 	queue.clear()
