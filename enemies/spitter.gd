@@ -9,7 +9,7 @@ var _charge := 0
 
 func _think() -> void:
 	super()
-	if to_player().length() < keep_away:
+	if to_target().length() < keep_away:
 		walk(-heading, 1.05)
 	if _charge == 0:
 		if randi_range(1, shot_wait) == 1:
@@ -19,6 +19,6 @@ func _think() -> void:
 	_charge += 1
 	if _charge > 19:
 		_charge = 0
-		var aim = (to_player() + Game.arena.player.run * Vector2(4, 1)).normalized()
+		var aim = to_target().normalized()
 		shoot(bullet, position, aim)
 		velocity -= aim * 12.0

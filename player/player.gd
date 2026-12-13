@@ -11,10 +11,17 @@ extends CharacterBody2D
 @export_range(0, 1) var ice_grip := 0.95
 @export_group("Dashing")
 @export_group("Aiming")
+
 ## On: shoot toward the mouse. Off: only left and right, like the original.
 @export var full_mouse_aim := true
 @export var dash_power := 32.0
 @export var dash_wait := 30
+@export_group("Moving")
+## Off: the hero can't run or dash, and can't be pushed around.
+@export var can_move := true
+## Leave empty to use the normal starting gun from game.tscn.
+@export var starting_weapon: WeaponData
+
 ## With the "faster dash" perk.
 @export var fast_dash_wait := 20
 @export_group("Getting hurt")
@@ -49,9 +56,10 @@ var _shoot_wait := 0.0
 var _gun_kick := 0.0
 var _body_size := 1.0
 
-
+func _default_weapon() -> WeaponData:
+	return starting_weapon if starting_weapon else Game.starting_weapon
 func _ready() -> void:
-	weapon = Game.starting_weapon
+	weapon = _default_weapon()
 	body.sprite_frames = Game.hero.frames
 	body.play("idle")
 	gun.hide()
@@ -88,6 +96,8 @@ func _physics_process(_delta: float) -> void:
 # --- Moving ------------------------------------------------------------------
 
 func _control() -> void:
+	if not can_move:
+		return
 	if _steps <= 35:
 		return
 	if since_dash > (fast_dash_wait if Game.has_perk(&"faster_dash") else dash_wait) \
@@ -104,6 +114,9 @@ func _control() -> void:
 	since_dash += 1
 
 func _move() -> void:
+	if not can_move:
+		run = Vector2.ZERO
+		knock = Vector2.ZERO
 	lift -= 2.0
 	height += lift
 	if height < 0:
@@ -144,17 +157,19 @@ func _shoot() -> void:
 		return
 	for angle in weapon.bullet_angles:
 		var dir = aim.rotated(deg_to_rad(angle))
-		add_bullet(bullet_scene, position + run + dir * 24.0, dir.rotated(deg_to_rad(randf_range(-weapon.wobble, weapon.wobble))))
+		var b = add_bullet(bullet_scene, position + run + dir * 24.0, dir.rotated(deg_to_rad(randf_range(-weapon.wobble, weapon.wobble))))
+		b.reach = weapon.bullet_range
 	knock -= aim * weapon.kickback
 	_gun_kick += weapon.gun_slide
 	_gun_kick = minf(_gun_kick + weapon.gun_slide, 24.0)
 	_shoot_wait = weapon.seconds_between_shots * (0.7 if Game.has_perk(&"shoot_faster") else 1.0)
 
-func add_bullet(scene: PackedScene, at: Vector2, dir: Vector2) -> void:
+func add_bullet(scene: PackedScene, at: Vector2, dir: Vector2) -> Bullet:
 	var b: Bullet = scene.instantiate()
 	b.position = at
 	b.direction = dir
 	Game.arena.entities.add_child(b)
+	return b
 
 ## Is the gun still reloading?
 func is_reloading() -> bool:
@@ -164,6 +179,11 @@ func is_reloading() -> bool:
 # --- Power-ups ---------------------------------------------------------------
 
 func give_powerup(p: PowerupData) -> void:
+	if p.id == &"heal_pineapples":
+		for pine in get_tree().get_nodes_in_group("pineapple_spots"):
+			pine.heal(2)
+		Game.show_banner(p.banner, position + Vector2(0, -12))
+		return
 	if p.weapon:
 		for other: PowerupData in powerups.keys():
 			if other.weapon:
@@ -171,6 +191,7 @@ func give_powerup(p: PowerupData) -> void:
 		weapon = p.weapon
 	powerups[p] = int(p.seconds * 30.0 * (1.3 if Game.has_perk(&"longer_powerups") else 1.0))
 	Game.show_banner(p.banner, position + Vector2(0, -12))
+
 
 func has_powerup(id: StringName) -> bool:
 	for p: PowerupData in powerups:
@@ -185,7 +206,7 @@ func _count_down_powerups() -> void:
 			powerups.erase(p)
 			Sfx.play("expire")
 			if p.weapon:
-				weapon = Game.starting_weapon
+				weapon = _default_weapon()
 	if has_powerup(&"saw_blade") and _steps % 35 == 0:
 		add_bullet(saw_scene, position, Vector2.UP)
 

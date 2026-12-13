@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://h4716fs4viek"]
+
+[ext_resource type="Script" uid="uid://63do8vxmbdd2" path="res://game/weapon_data.gd" id="1_702le"]
+[ext_resource type="Texture2D" uid="uid://cx1rryo5e788" path="res://assets/weapons/pistol.png" id="2_t3uoh"]
+
+[resource]
+script = ExtResource("1_702le")
+texture = ExtResource("2_t3uoh")
+seconds_between_shots = 0.2
+bullet_range = 220.0

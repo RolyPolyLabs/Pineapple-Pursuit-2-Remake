@@ -15,3 +15,5 @@ extends Resource
 @export var gun_slide := 24.0
 ## Moves the gun picture forward (positive) or back (negative), in pixels.
 @export var hold_forward := 0.0
+## How far its bullets fly, in pixels.
+@export var bullet_range := 120.0

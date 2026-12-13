@@ -15,5 +15,5 @@ func _think() -> void:
 			explode()
 		return
 	super()
-	if to_player().length() < trigger_distance:
+	if to_target().length() < trigger_distance:
 		_fuse = fuse_steps

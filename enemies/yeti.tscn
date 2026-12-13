@@ -1,17 +1,20 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3 uid="uid://bxr72hp0lm4li"]
 
-[ext_resource type="Script" path="res://enemies/yeti.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/enemies/shadow.png" id="2"]
-[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="3"]
-[ext_resource type="Texture2D" path="res://assets/enemies/yeti_1.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/enemies/yeti_2.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/enemies/yeti_3.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/enemies/yeti_4.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/enemies/yeti_5.png" id="8"]
+[ext_resource type="Script" uid="uid://busmaq56tfv0e" path="res://enemies/yeti.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bql5kgyayl8fm" path="res://assets/enemies/shadow.png" id="2"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://c4fqjpj6jkwhb" path="res://assets/enemies/yeti_1.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bbghgniju8w22" path="res://assets/enemies/yeti_2.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bbk47gcw3h58l" path="res://assets/enemies/yeti_3.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cxk4eqvwwum0f" path="res://assets/enemies/yeti_4.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://bhdwqvi6lcj1g" path="res://assets/enemies/yeti_5.png" id="8"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 resource_local_to_scene = true
 shader = ExtResource("3")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
 
 [sub_resource type="SpriteFrames" id="s2"]
 animations = [{
@@ -39,22 +42,20 @@ animations = [{
 [sub_resource type="CircleShape2D" id="s3"]
 radius = 13.0
 
-[node name="Yeti" type="Area2D"]
+[node name="Yeti" type="Area2D" unique_id=136297783]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1")
 speed = 1.5
 
-[node name="Shadow" type="Sprite2D" parent="."]
-z_index = -1
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1908016104]
 modulate = Color(1, 1, 1, 0.4)
+z_index = -1
 texture = ExtResource("2")
 
-[node name="Body" type="AnimatedSprite2D" parent="."]
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=1249544889]
 material = SubResource("s1")
 sprite_frames = SubResource("s2")
 
-[node name="Shape" type="CollisionShape2D" parent="."]
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=2065819438]
 shape = SubResource("s3")
-
-

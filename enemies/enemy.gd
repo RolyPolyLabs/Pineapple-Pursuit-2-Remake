@@ -8,6 +8,8 @@ extends Area2D
 @export var touch_hurts := true
 ## Stops walking when this close to its target.
 @export var stop_distance := 20.0
+@export var blast_radius := 60.0
+@export var blast_damage := 3
 @onready var body: AnimatedSprite2D = $Body
 var velocity := Vector2.ZERO
 var heading := Vector2.ZERO
@@ -94,6 +96,9 @@ func explode() -> void:
 	for i in 4:
 		var dir = Vector2.UP.rotated(deg_to_rad(45 + i * 90))
 		shoot(Game.arena.player.enemy_bullet_scene, position + dir * 24.0, dir)
+	for p in get_tree().get_nodes_in_group("guarded"):
+		if position.distance_to(p.position) < blast_radius:
+			p.bite(blast_damage)
 	queue_free()
 var _bite_wait := 0
 

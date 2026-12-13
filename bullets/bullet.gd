@@ -22,6 +22,13 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	position += direction * speed
 	_travelled += speed
+	if from_enemy:
+		for p in get_tree().get_nodes_in_group("guarded"):
+			if position.distance_to(p.position) < 16:
+				p.bite()
+				Fx.puff(position)
+				queue_free()
+				return
 	if _travelled > reach or absf(position.x) > 240 or absf(position.y) > 180:
 		Fx.puff(position)
 		queue_free()

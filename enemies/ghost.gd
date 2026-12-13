@@ -4,15 +4,15 @@ extends Enemy
 @export var teleport_wait := 60
 
 func _think() -> void:
-	heading = to_player().normalized()
+	heading = to_target().normalized()
 	if age < 15:
 		return
 	walk(heading.rotated(deg_to_rad(sin(deg_to_rad(age * 3)) * 34)))
-	var distance = to_player().length()
+	var distance = to_target().length()
 	if not is_inside() or distance < 55 or distance > 160 or randi_range(1, teleport_wait) != 1:
 		return
 	var dir = heading.rotated(deg_to_rad(randf_range(-90, 90)))
-	var target = Game.arena.player.position + dir * (distance + 25.0)
+	var target = position + to_target() + dir * (distance + 25.0)
 	if absf(target.x) < 210 and absf(target.y) < 110:
 		Fx.puff(position)
 		position = target

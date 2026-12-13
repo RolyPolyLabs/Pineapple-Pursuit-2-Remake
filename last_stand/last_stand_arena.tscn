@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c7d08rgy1wibs"]
+
+[ext_resource type="PackedScene" uid="uid://ga8u4bx0cqs7" path="res://defend/defend_arena.tscn" id="1_n8g41"]
+[ext_resource type="Script" uid="uid://cypononeii200" path="res://last_stand/last_stand_arena.gd" id="2_uacoa"]
+[ext_resource type="Script" uid="uid://dque6sftq7mae" path="res://defend/wave_data.gd" id="3_botkx"]
+[ext_resource type="Resource" uid="uid://h4716fs4viek" path="res://weapons/last_stand_pistol.tres" id="3_fmulm"]
+[ext_resource type="Resource" uid="uid://dd7d0mov7ttbb" path="res://defend/waves/wave_1.tres" id="4_fgoee"]
+[ext_resource type="Script" uid="uid://dvv7whh38xyua" path="res://defend/wave_enemy.gd" id="5_h3mox"]
+[ext_resource type="PackedScene" uid="uid://cd1nniif01y22" path="res://enemies/bomb.tscn" id="6_xp6vd"]
+[ext_resource type="PackedScene" path="res://enemies/chomper.tscn" id="7_xp6vd"]
+
+[sub_resource type="Resource" id="Resource_dov5b"]
+script = ExtResource("5_h3mox")
+enemy = ExtResource("6_xp6vd")
+count = 5
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_8mmt8"]
+script = ExtResource("5_h3mox")
+enemy = ExtResource("7_xp6vd")
+count = 20
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_0el4h"]
+script = ExtResource("3_botkx")
+groups = Array[ExtResource("5_h3mox")]([SubResource("Resource_dov5b"), SubResource("Resource_8mmt8")])
+metadata/_custom_type_script = "uid://dque6sftq7mae"
+
+[node name="Arena" unique_id=1776540115 instance=ExtResource("1_n8g41")]
+script = ExtResource("2_uacoa")
+waves = Array[ExtResource("3_botkx")]([ExtResource("4_fgoee"), SubResource("Resource_0el4h")])
+speed_boost = 2.0
+speed_up_per_wave = 1.5
+max_speed = 6.0
+lose_without_pineapples = false
+enemies_ignore_hero = false
+
+[node name="Player" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="3" unique_id=1772967599]
+can_move = false
+starting_weapon = ExtResource("3_fmulm")

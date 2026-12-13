@@ -28,6 +28,9 @@ enum State { PLAYING, CLEARED, DYING, OVER }
 @onready var effects: Node2D = $Effects
 @onready var camera: Camera2D = $Camera
 @onready var enemy_timer: Timer = $EnemyTimer
+## If not empty, stars here give these instead of the list in game.tscn.
+@export var star_powerups: Array[PowerupData] = []
+
 
 var state := State.PLAYING
 var stage: Stage
@@ -131,7 +134,7 @@ func _spawn_pickup(scene: PackedScene) -> void:
 
 func _give_start_powerup() -> void:
 	if is_playing():
-		player.give_powerup(Game.star_powerups.pick_random())
+		player.give_powerup(Game.arena.powerup_choices().pick_random())
 		Sfx.play("star")
 
 
@@ -168,3 +171,5 @@ func lose() -> void:
 	await get_tree().create_timer(1.0).timeout
 	state = State.OVER
 	player_died.emit()
+func powerup_choices() -> Array[PowerupData]:
+	return star_powerups if not star_powerups.is_empty() else Game.star_powerups

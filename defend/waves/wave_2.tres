@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://crvgg48dcu15i"]
+
+[ext_resource type="Script" uid="uid://dvv7whh38xyua" path="res://defend/wave_enemy.gd" id="1_u416p"]
+[ext_resource type="Script" uid="uid://bhuw1q1td54pl" path="res://enemies/enemy.gd" id="2_21d4d"]
+[ext_resource type="Texture2D" uid="uid://bql5kgyayl8fm" path="res://assets/enemies/shadow.png" id="3_nk14t"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="4_37u6p"]
+[ext_resource type="Script" uid="uid://dque6sftq7mae" path="res://defend/wave_data.gd" id="4_ady8m"]
+[ext_resource type="Texture2D" uid="uid://bqm500d24wy3c" path="res://assets/enemies/chomper_1.png" id="5_yhy1o"]
+[ext_resource type="Texture2D" uid="uid://cn8pa1l7kytc7" path="res://assets/enemies/chomper_2.png" id="6_4muk1"]
+[ext_resource type="Texture2D" uid="uid://1vofqrn358qq" path="res://assets/enemies/chomper_3.png" id="7_jn46w"]
+[ext_resource type="Texture2D" uid="uid://dtao6x51db8oo" path="res://assets/enemies/chomper_4.png" id="8_c6535"]
+[ext_resource type="Texture2D" uid="uid://xy13ju0irpo6" path="res://assets/enemies/chomper_5.png" id="9_e2h3e"]
+[ext_resource type="Script" uid="uid://c2ygt2oodkwn4" path="res://enemies/bomb.gd" id="10_wt3eo"]
+[ext_resource type="Texture2D" uid="uid://biqxxtxhuybob" path="res://assets/enemies/bomb_1.png" id="11_if8fy"]
+[ext_resource type="Texture2D" uid="uid://mdr0jh58ehmp" path="res://assets/enemies/bomb_2.png" id="12_hlv6b"]
+[ext_resource type="Texture2D" uid="uid://b0f3v1ukux8m5" path="res://assets/enemies/bomb_3.png" id="13_cv6ae"]
+[ext_resource type="Texture2D" uid="uid://b70axpuq7mefs" path="res://assets/enemies/bomb_4.png" id="14_xefrw"]
+[ext_resource type="Texture2D" uid="uid://dddp5clt75ia2" path="res://assets/enemies/bomb_5.png" id="15_ekl4g"]
+
+[sub_resource type="ShaderMaterial" id="s1"]
+resource_local_to_scene = true
+shader = ExtResource("4_37u6p")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="SpriteFrames" id="s2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_yhy1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4muk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jn46w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_c6535")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_e2h3e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="s3"]
+radius = 13.0
+
+[sub_resource type="PackedScene" id="PackedScene_ei5lu"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Chomper", "Area2D", "collision_layer", "collision_mask", "script", "Shadow", "Sprite2D", "z_index", "modulate", "texture", "Body", "AnimatedSprite2D", "material", "sprite_frames", "Shape", "CollisionShape2D", "shape"),
+"node_count": 4,
+"node_ids": PackedInt32Array(0, 0, 0, 0),
+"node_paths": [NodePath("."), NodePath("."), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 3, 2, 0, 3, 1, 4, 2, 0, 1073741824, 0, 6, 5, -1, 3, 7, 3, 8, 4, 9, 5, 0, 1073741825, 0, 11, 10, -1, 2, 12, 6, 13, 7, 0, 1073741826, 0, 15, 14, -1, 1, 16, 8, 0),
+"variants": [4, 0, ExtResource("2_21d4d"), -1, Color(1, 1, 1, 0.4), ExtResource("3_nk14t"), SubResource("s1"), SubResource("s2"), SubResource("s3")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_ufc21"]
+script = ExtResource("1_u416p")
+enemy = SubResource("PackedScene_ei5lu")
+count = 5
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u3wed"]
+resource_local_to_scene = true
+shader = ExtResource("4_37u6p")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pkvrq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_if8fy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_hlv6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_cv6ae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xefrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ekl4g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_erc80"]
+radius = 13.0
+
+[sub_resource type="PackedScene" id="PackedScene_qgdig"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("Bomb", "collision_layer", "collision_mask", "script", "touch_hurts", "blast_radius", "Area2D", "Shadow", "modulate", "z_index", "texture", "Sprite2D", "Body", "material", "sprite_frames", "AnimatedSprite2D", "Shape", "shape", "CollisionShape2D"),
+"node_count": 4,
+"node_ids": PackedInt32Array(1174231398, 1082280299, 213653915, 37057100),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 6, 0, -1, 5, 1, 0, 2, 1, 3, 2, 4, 3, 5, 4, 0, 0, 0, 11, 7, -1, 3, 8, 5, 9, 6, 10, 7, 0, 0, 0, 15, 12, -1, 2, 13, 8, 14, 9, 0, 0, 0, 18, 16, -1, 1, 17, 10, 0),
+"variants": [4, 0, ExtResource("10_wt3eo"), false, 100.0, Color(1, 1, 1, 0.4), -1, ExtResource("3_nk14t"), SubResource("ShaderMaterial_u3wed"), SubResource("SpriteFrames_pkvrq"), SubResource("CircleShape2D_erc80")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_338rf"]
+script = ExtResource("1_u416p")
+enemy = SubResource("PackedScene_qgdig")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[resource]
+script = ExtResource("4_ady8m")
+groups = Array[ExtResource("1_u416p")]([SubResource("Resource_ufc21"), SubResource("Resource_338rf")])
+metadata/_custom_type_script = "uid://dque6sftq7mae"

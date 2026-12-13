@@ -3,20 +3,33 @@
 [ext_resource type="PackedScene" uid="uid://wjddddrvckyq" path="res://arena/arena.tscn" id="1_cesbw"]
 [ext_resource type="Script" uid="uid://cn8xqre120thi" path="res://defend/defend_arena.gd" id="2_2wghs"]
 [ext_resource type="PackedScene" uid="uid://n8mrvxuhx675" path="res://defend/guard_pineapple.tscn" id="3_0x2ik"]
+[ext_resource type="Script" uid="uid://dque6sftq7mae" path="res://defend/wave_data.gd" id="3_6btur"]
+[ext_resource type="Script" uid="uid://c8syjt0rgtxrj" path="res://game/powerup_data.gd" id="3_rqoo8"]
+[ext_resource type="Resource" uid="uid://dd7d0mov7ttbb" path="res://defend/waves/wave_1.tres" id="4_4oa4d"]
+[ext_resource type="Resource" path="res://powerups/saw_blade.tres" id="4_ieqm4"]
 [ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="4_t5a7a"]
+[ext_resource type="Resource" path="res://powerups/minigun.tres" id="5_h4glb"]
+[ext_resource type="Resource" uid="uid://crvgg48dcu15i" path="res://defend/waves/wave_2.tres" id="5_weihi"]
+[ext_resource type="Resource" path="res://powerups/dual_wield.tres" id="6_2u8mu"]
+[ext_resource type="Resource" path="res://powerups/triple_shot.tres" id="7_0nxa8"]
+[ext_resource type="Resource" uid="uid://dgegim0llgwre" path="res://powerups/heal_pineapples.tres" id="8_ctksk"]
 
 [node name="Arena" unique_id=1776540115 instance=ExtResource("1_cesbw")]
 script = ExtResource("2_2wghs")
-speed_boost = 1.2
-enemies_from_both_sides = true
+waves = Array[ExtResource("3_6btur")]([ExtResource("4_4oa4d"), ExtResource("5_weihi")])
 first_wave_size = 4
-speed_up_per_wave = 1.05
-max_speed = 2.0
 extra_per_wave = 2
 seconds_between_enemies = 0.5
 seconds_between_waves = 3.0
+speed_boost = 1.2
+enemies_from_both_sides = true
+speed_up_per_wave = 1.05
+max_speed = 2.0
+star_chance = 2
+lose_without_pineapples = true
 enemies_ignore_hero = true
 show_score = false
+star_powerups = Array[ExtResource("3_rqoo8")]([ExtResource("4_ieqm4"), ExtResource("5_h4glb"), ExtResource("6_2u8mu"), ExtResource("7_0nxa8"), ExtResource("8_ctksk"), ExtResource("8_ctksk"), ExtResource("8_ctksk")])
 
 [node name="GuardPineapple" parent="Entities" parent_id_path=PackedInt32Array(1864974218) index="0" unique_id=1298261266 instance=ExtResource("3_0x2ik")]
 position = Vector2(68, 0)

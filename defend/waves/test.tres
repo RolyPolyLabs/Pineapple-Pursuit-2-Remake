@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://bawcudo4m06kw"]
+
+[ext_resource type="Script" uid="uid://dvv7whh38xyua" path="res://defend/wave_enemy.gd" id="1_o8uih"]
+[ext_resource type="PackedScene" path="res://enemies/chomper.tscn" id="2_qpnei"]
+[ext_resource type="PackedScene" uid="uid://cd1nniif01y22" path="res://enemies/bomb.tscn" id="3_7sqh7"]
+[ext_resource type="Script" uid="uid://dque6sftq7mae" path="res://defend/wave_data.gd" id="4_iy1vl"]
+[ext_resource type="PackedScene" uid="uid://bxr72hp0lm4li" path="res://enemies/yeti.tscn" id="4_qpnei"]
+[ext_resource type="PackedScene" path="res://enemies/spitter.tscn" id="5_7sqh7"]
+[ext_resource type="PackedScene" path="res://enemies/ghost.tscn" id="6_iy1vl"]
+[ext_resource type="PackedScene" path="res://enemies/rocket.tscn" id="7_0rqip"]
+
+[sub_resource type="Resource" id="Resource_c62qs"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("2_qpnei")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_o8uih"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("3_7sqh7")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_7sqh7"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("4_qpnei")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_iy1vl"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("5_7sqh7")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_0rqip"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("6_iy1vl")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[sub_resource type="Resource" id="Resource_lh13c"]
+script = ExtResource("1_o8uih")
+enemy = ExtResource("7_0rqip")
+metadata/_custom_type_script = "uid://dvv7whh38xyua"
+
+[resource]
+script = ExtResource("4_iy1vl")
+groups = Array[ExtResource("1_o8uih")]([SubResource("Resource_c62qs"), SubResource("Resource_o8uih"), SubResource("Resource_7sqh7"), SubResource("Resource_iy1vl"), SubResource("Resource_0rqip"), SubResource("Resource_lh13c")])
+metadata/_custom_type_script = "uid://dque6sftq7mae"

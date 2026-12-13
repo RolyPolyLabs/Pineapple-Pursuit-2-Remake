@@ -145,6 +145,7 @@ offset_right = 278.0
 offset_bottom = 308.0
 texture_normal = ExtResource("8_ul26n")
 stretch_mode = 3
+script = ExtResource("6")
 
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerupData" format=3 uid="uid://dgegim0llgwre"]
+
+[ext_resource type="Script" uid="uid://c8syjt0rgtxrj" path="res://game/powerup_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bu1tlbqg4rht3" path="res://assets/effects/plus_hp.png" id="1_3vaup"]
+[ext_resource type="Texture2D" uid="uid://dludkd5jsuu0o" path="res://assets/ui/powerups/magnet.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"heal_pineapples"
+icon = ExtResource("2")
+banner = ExtResource("1_3vaup")

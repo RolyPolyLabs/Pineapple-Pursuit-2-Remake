@@ -26,4 +26,4 @@ func _collect(player: Player) -> void:
 	Game.total_stars += 1
 	Game.check_unlocks()
 	player.heal()
-	player.give_powerup(Game.star_powerups.pick_random())
+	player.give_powerup(Game.arena.powerup_choices().pick_random())

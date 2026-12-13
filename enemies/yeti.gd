@@ -3,7 +3,7 @@ extends Enemy
 
 func _ready() -> void:
 	super()
-	heading = to_player().normalized()
+	heading = to_target().normalized()
 
 func _think() -> void:
 	if age % 90 >= 20:

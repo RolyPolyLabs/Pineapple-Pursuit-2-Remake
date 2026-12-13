@@ -1,17 +1,20 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3 uid="uid://cd1nniif01y22"]
 
-[ext_resource type="Script" path="res://enemies/bomb.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/enemies/shadow.png" id="2"]
-[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="3"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bomb_1.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bomb_2.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bomb_3.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bomb_4.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bomb_5.png" id="8"]
+[ext_resource type="Script" uid="uid://c2ygt2oodkwn4" path="res://enemies/bomb.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bql5kgyayl8fm" path="res://assets/enemies/shadow.png" id="2"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://biqxxtxhuybob" path="res://assets/enemies/bomb_1.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://mdr0jh58ehmp" path="res://assets/enemies/bomb_2.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b0f3v1ukux8m5" path="res://assets/enemies/bomb_3.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://b70axpuq7mefs" path="res://assets/enemies/bomb_4.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dddp5clt75ia2" path="res://assets/enemies/bomb_5.png" id="8"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 resource_local_to_scene = true
 shader = ExtResource("3")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
 
 [sub_resource type="SpriteFrames" id="s2"]
 animations = [{
@@ -39,22 +42,21 @@ animations = [{
 [sub_resource type="CircleShape2D" id="s3"]
 radius = 13.0
 
-[node name="Bomb" type="Area2D"]
+[node name="Bomb" type="Area2D" unique_id=1174231398]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1")
 touch_hurts = false
+blast_radius = 100.0
 
-[node name="Shadow" type="Sprite2D" parent="."]
-z_index = -1
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1082280299]
 modulate = Color(1, 1, 1, 0.4)
+z_index = -1
 texture = ExtResource("2")
 
-[node name="Body" type="AnimatedSprite2D" parent="."]
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=213653915]
 material = SubResource("s1")
 sprite_frames = SubResource("s2")
 
-[node name="Shape" type="CollisionShape2D" parent="."]
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=37057100]
 shape = SubResource("s3")
-
-
