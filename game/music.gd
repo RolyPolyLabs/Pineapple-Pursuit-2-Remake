@@ -8,7 +8,7 @@ var _screen := ""
 
 func set_screen(screen: String) -> void:
 	_screen = screen
-	var want = battle if screen in ["Title", "Unlocks", "Playing", "GameOver"] else menu
+	var want = battle if screen in ["Title", "Unlocks", "Playing", "GameOver", "Paused"] else menu
 	var other = menu if want == battle else battle
 	other.stop()
 	if not want.playing:
@@ -40,6 +40,9 @@ func _physics_process(_delta: float) -> void:
 					target = -20.0
 				elif Game.arena.player.has_powerup(&"invincible"):
 					target = 35.0
+		"Paused":
+			volume = 10.0
+			target = -50.0
 	_pitch += (target - _pitch) * 0.1
 	for p: AudioStreamPlayer in [menu, battle]:
 		p.volume_db = linear_to_db(volume / 100.0)

@@ -44,8 +44,8 @@ var cleared_without_damage := false
 var found_secret := false
 var best_score := 0
 var best_wave := 0
-var defend_mode := false
-
+## "Classic", "Defend" or "LastStand": the name of the chosen carousel card.
+var mode := "Classic"
 # Current run
 var stage_number := 1
 var score := 0

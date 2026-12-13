@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwhbwncnvqltx" path="res://game/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://wjddddrvckyq" path="res://arena/arena.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://ga8u4bx0cqs7" path="res://defend/defend_arena.tscn" id="2_82xsv"]
 [ext_resource type="Script" uid="uid://cvwcnn0agrkn7" path="res://game/music.gd" id="3"]
 [ext_resource type="PackedScene" uid="uid://c7d08rgy1wibs" path="res://last_stand/last_stand_arena.tscn" id="3_ryguw"]
 [ext_resource type="AudioStream" uid="uid://b1wku7w48bc8v" path="res://assets/music/menu.wav" id="4"]
@@ -22,17 +23,39 @@
 [ext_resource type="Script" uid="uid://wl4lu7hj0ta3" path="res://ui/menu_crosshair.gd" id="19"]
 [ext_resource type="Texture2D" uid="uid://doi70sep5ihrn" path="res://assets/ui/crosshair.png" id="20"]
 [ext_resource type="PackedScene" uid="uid://cyoyvb7v3nqan" path="res://ui/mode_select.tscn" id="20_ryguw"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="24_1u8w0"]
+[ext_resource type="Script" uid="uid://5xrjc0u5y023" path="res://ui/pause_menu.gd" id="24_qsp4k"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="25_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://ckyhustqxqwom" path="res://assets/ui/buttons/continue.png" id="26_xuqvo"]
+[ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="27_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bj3t12ss1x2kh" path="res://assets/ui/buttons/menu.png" id="28_xuqvo"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 shader = ExtResource("8")
 shader_parameter/twist = -1.75
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kq58d"]
+resource_local_to_scene = true
+shader = ExtResource("25_a6jrf")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qsp4k"]
+resource_local_to_scene = true
+shader = ExtResource("25_a6jrf")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
 [node name="Main" type="Node" unique_id=1678190994]
 script = ExtResource("1")
 arena_scene = ExtResource("2")
-defend_arena_scene = ExtResource("3_ryguw")
+defend_arena_scene = ExtResource("2_82xsv")
+last_stand_arena_scene = ExtResource("3_ryguw")
 
 [node name="Music" type="Node" parent="." unique_id=1223094691]
+process_mode = 3
 script = ExtResource("3")
 
 [node name="Menu" type="AudioStreamPlayer" parent="Music" unique_id=1464031284]
@@ -114,3 +137,53 @@ script = ExtResource("19")
 
 [node name="Crosshair" type="Sprite2D" parent="MenuCrosshair" unique_id=42369521]
 texture = ExtResource("20")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1605722465]
+process_mode = 3
+layer = 12
+visible = false
+script = ExtResource("24_qsp4k")
+
+[node name="Dim" type="ColorRect" parent="PauseMenu" unique_id=1984694232]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Label" type="Label" parent="PauseMenu" unique_id=1044921742]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -41.0
+offset_top = 56.0
+offset_right = 41.0
+offset_bottom = 79.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("24_1u8w0")
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+
+[node name="Resume" type="TextureButton" parent="PauseMenu" unique_id=1702918733]
+material = SubResource("ShaderMaterial_kq58d")
+offset_left = 173.0
+offset_top = 230.0
+offset_right = 307.0
+offset_bottom = 258.0
+texture_normal = ExtResource("26_xuqvo")
+stretch_mode = 3
+script = ExtResource("27_qsp4k")
+
+[node name="Menu" type="TextureButton" parent="PauseMenu" unique_id=878345548]
+material = SubResource("ShaderMaterial_qsp4k")
+offset_left = 202.0
+offset_top = 276.0
+offset_right = 278.0
+offset_bottom = 304.0
+texture_normal = ExtResource("28_xuqvo")
+stretch_mode = 3
+script = ExtResource("27_qsp4k")
+
+[connection signal="pressed" from="PauseMenu/Resume" to="PauseMenu" method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/Menu" to="PauseMenu" method="_on_menu_pressed"]

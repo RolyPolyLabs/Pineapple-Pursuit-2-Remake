@@ -3,11 +3,13 @@ extends Node
 
 @export var arena_scene: PackedScene
 @export var defend_arena_scene: PackedScene
+@export var last_stand_arena_scene: PackedScene
 @onready var screens: CanvasLayer = $Screens
 @onready var hud: CanvasLayer = $HUD
 var screen := ""
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	for s: Screen in screens.get_children():
 		s.main = self
 	hud.hide()
@@ -26,8 +28,14 @@ func start_run() -> void:
 	start_stage()
 
 func start_stage() -> void:
+	print("Mode: '", Game.mode, "'")
 	close_arena()
-	var scene = defend_arena_scene if Game.defend_mode else arena_scene
+	var scene = arena_scene
+	match str(Game.mode):
+		"Defend":
+			scene = defend_arena_scene
+		"Last Stand":
+			scene = last_stand_arena_scene
 	var a: Arena = scene.instantiate()
 	a.finished.connect(_on_stage_finished, CONNECT_DEFERRED)
 	a.player_died.connect(_on_player_died)

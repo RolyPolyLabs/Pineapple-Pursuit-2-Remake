@@ -5,8 +5,9 @@
 [ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="4"]
 [ext_resource type="Texture2D" uid="uid://bvc8jvusk8p33" path="res://assets/ui/buttons/back.png" id="5"]
 [ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="6"]
-[ext_resource type="Texture2D" uid="uid://bo6apnkgj2e20" path="res://assets/ui/modes/Classic mode thumbnail.png" id="6_3enkm"]
-[ext_resource type="Texture2D" uid="uid://ticr5sfe68f3" path="res://assets/ui/modes/Defend mode thumbnail.png" id="7_o01sy"]
+[ext_resource type="Texture2D" uid="uid://bg6xo6jw87mtc" path="res://assets/ui/modes/Classic mode art.png" id="6_ul26n"]
+[ext_resource type="Texture2D" uid="uid://da32sslg1g734" path="res://assets/ui/modes/Defend mode art.png" id="7_ul26n"]
+[ext_resource type="Texture2D" uid="uid://ddl352mr7hyvd" path="res://assets/ui/modes/Last Stand mode art.png" id="8_s4khr"]
 [ext_resource type="Texture2D" uid="uid://be3ktkfe1c22o" path="res://assets/ui/buttons/play.png" id="8_ul26n"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
@@ -63,7 +64,7 @@ position = Vector2(240, 161)
 [node name="Sprite2D" type="Sprite2D" parent="Modes/Classic" unique_id=947970770]
 position = Vector2(0, -16)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("6_3enkm")
+texture = ExtResource("6_ul26n")
 
 [node name="Game Name" type="Label" parent="Modes/Classic" unique_id=1270529588]
 anchors_preset = 14
@@ -102,7 +103,7 @@ horizontal_alignment = 1
 [node name="Sprite2D" type="Sprite2D" parent="Modes/Defend" unique_id=824860426]
 position = Vector2(0, -16)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("7_o01sy")
+texture = ExtResource("7_ul26n")
 
 [node name="Game Name" type="Label" parent="Modes/Defend" unique_id=1826961850]
 anchors_preset = 14
@@ -134,6 +135,44 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 11
 text = "Defend your pineapples againts hordes of enemies"
+horizontal_alignment = 1
+
+[node name="Last Stand" type="Node2D" parent="Modes" unique_id=2090172432]
+
+[node name="Sprite2D" type="Sprite2D" parent="Modes/Last Stand" unique_id=1401961707]
+position = Vector2(0, -16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_s4khr")
+
+[node name="Game Name" type="Label" parent="Modes/Last Stand" unique_id=603562496]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 87.5
+offset_right = 192.0
+offset_bottom = 136.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+text = "Last Stand"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Modes/Last Stand" unique_id=1875817914]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = 109.5
+offset_right = 340.0
+offset_bottom = 158.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 11
+text = "Defend yourself againts hordes of enemies"
 horizontal_alignment = 1
 
 [node name="Play" type="TextureButton" parent="." unique_id=1937830481]

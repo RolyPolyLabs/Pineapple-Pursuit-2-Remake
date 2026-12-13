@@ -31,9 +31,9 @@ func _physics_process(_delta: float) -> void:
 		var size = 1.0 if chosen else 0.7
 		card.scale = card.scale.lerp(Vector2.ONE * size, 0.3)
 		card.modulate = Color.WHITE if chosen else Color(0.45, 0.45, 0.45)
-		card.z_index = 1 if chosen else 0
+		card.z_index = -absi(i - _index)
 func _on_play_pressed() -> void:
-	Game.defend_mode = modes.get_child(_index).name == "Defend"
+	Game.mode = modes.get_child(_index).name
 	main.go_to("HeroSelect")
 
 
