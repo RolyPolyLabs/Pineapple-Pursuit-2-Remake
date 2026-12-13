@@ -15,6 +15,7 @@ var velocity := Vector2.ZERO
 var heading := Vector2.ZERO
 var height := 0.0
 var age := 0
+var health := 1
 
 ## Where a new one appears.
 func start_position() -> Vector2:
@@ -77,6 +78,11 @@ func is_inside() -> bool:
 func die() -> void:
 	if is_queued_for_deletion() or height >= 4 or not Game.arena.is_playing():
 		return
+	health -= 1
+	if health > 0:
+		modulate = Color(3, 3, 3)
+		create_tween().tween_property(self, "modulate", Color.WHITE, 0.15)
+		return
 	Game.arena.player.count_kill()
 	Sfx.play("enemy_die")
 	Game.shake += 2.0
@@ -84,7 +90,13 @@ func die() -> void:
 	queue_free()
 
 func shoot(scene: PackedScene, at: Vector2, direction: Vector2) -> void:
-	Game.arena.player.add_bullet.call_deferred(scene, at, direction)
+	_shoot.call_deferred(scene, at, direction)
+
+
+func _shoot(scene: PackedScene, at: Vector2, direction: Vector2) -> void:
+	var b = Game.arena.player.add_bullet(scene, at, direction)
+	if b:
+		b.scale = scale
 
 ## Boom: pushes the hero away and throws out four bullets.
 func explode() -> void:

@@ -159,6 +159,7 @@ func _shoot() -> void:
 		var dir = aim.rotated(deg_to_rad(angle))
 		var b = add_bullet(bullet_scene, position + run + dir * 24.0, dir.rotated(deg_to_rad(randf_range(-weapon.wobble, weapon.wobble))))
 		b.reach = weapon.bullet_range
+		b.scale = scale
 	knock -= aim * weapon.kickback
 	_gun_kick += weapon.gun_slide
 	_gun_kick = minf(_gun_kick + weapon.gun_slide, 24.0)

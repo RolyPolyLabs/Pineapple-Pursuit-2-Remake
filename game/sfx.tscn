@@ -1,249 +1,210 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene format=3 uid="uid://cx3nlnffdp86f"]
 
-[ext_resource type="Script" path="res://game/sfx.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/sounds/alert.wav" id="2"]
-[ext_resource type="AudioStream" path="res://assets/sounds/ball.wav" id="3"]
-[ext_resource type="AudioStream" path="res://assets/sounds/chaotic.wav" id="4"]
-[ext_resource type="AudioStream" path="res://assets/sounds/click.wav" id="5"]
-[ext_resource type="AudioStream" path="res://assets/sounds/collect.wav" id="6"]
-[ext_resource type="AudioStream" path="res://assets/sounds/collect_bonus.wav" id="7"]
-[ext_resource type="AudioStream" path="res://assets/sounds/dash.wav" id="8"]
-[ext_resource type="AudioStream" path="res://assets/sounds/difficulty.wav" id="9"]
-[ext_resource type="AudioStream" path="res://assets/sounds/enemy_die.wav" id="10"]
-[ext_resource type="AudioStream" path="res://assets/sounds/expire.wav" id="11"]
-[ext_resource type="AudioStream" path="res://assets/sounds/explode.wav" id="12"]
-[ext_resource type="AudioStream" path="res://assets/sounds/heal.wav" id="13"]
-[ext_resource type="AudioStream" path="res://assets/sounds/hurt.wav" id="14"]
-[ext_resource type="AudioStream" path="res://assets/sounds/intro.wav" id="15"]
-[ext_resource type="AudioStream" path="res://assets/sounds/ka_ching.wav" id="16"]
-[ext_resource type="AudioStream" path="res://assets/sounds/land.wav" id="17"]
-[ext_resource type="AudioStream" path="res://assets/sounds/lock_in.wav" id="18"]
-[ext_resource type="AudioStream" path="res://assets/sounds/page.wav" id="19"]
-[ext_resource type="AudioStream" path="res://assets/sounds/perk_off.wav" id="20"]
-[ext_resource type="AudioStream" path="res://assets/sounds/perk_on.wav" id="21"]
-[ext_resource type="AudioStream" path="res://assets/sounds/portal_open.wav" id="22"]
-[ext_resource type="AudioStream" path="res://assets/sounds/portal_travel.wav" id="23"]
-[ext_resource type="AudioStream" path="res://assets/sounds/saw.wav" id="24"]
-[ext_resource type="AudioStream" path="res://assets/sounds/shot.wav" id="25"]
-[ext_resource type="AudioStream" path="res://assets/sounds/slam.wav" id="26"]
-[ext_resource type="AudioStream" path="res://assets/sounds/squish_1.wav" id="27"]
-[ext_resource type="AudioStream" path="res://assets/sounds/squish_2.wav" id="28"]
-[ext_resource type="AudioStream" path="res://assets/sounds/stage_clear.wav" id="29"]
-[ext_resource type="AudioStream" path="res://assets/sounds/stage_end.wav" id="30"]
-[ext_resource type="AudioStream" path="res://assets/sounds/star.wav" id="31"]
-[ext_resource type="AudioStream" path="res://assets/sounds/step_1.wav" id="32"]
-[ext_resource type="AudioStream" path="res://assets/sounds/step_2.wav" id="33"]
-[ext_resource type="AudioStream" path="res://assets/sounds/teleport.wav" id="34"]
-[ext_resource type="AudioStream" path="res://assets/sounds/tick.wav" id="35"]
-[ext_resource type="AudioStream" path="res://assets/sounds/ticking.wav" id="36"]
-[ext_resource type="AudioStream" path="res://assets/sounds/unlock_1.wav" id="37"]
-[ext_resource type="AudioStream" path="res://assets/sounds/unlock_2.wav" id="38"]
-[ext_resource type="AudioStream" path="res://assets/sounds/unlock_3.wav" id="39"]
-[ext_resource type="AudioStream" path="res://assets/sounds/warn.wav" id="40"]
-[ext_resource type="AudioStream" path="res://assets/sounds/win.wav" id="41"]
+[ext_resource type="Script" uid="uid://dng6l6gyodhcc" path="res://game/sfx.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bkmb8edammfhe" path="res://assets/sounds/alert.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://d0adyhvtvlyf3" path="res://assets/sounds/ball.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://dmvqanoe20qdi" path="res://assets/sounds/chaotic.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://c21sjk34rkakq" path="res://assets/sounds/click.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://clcc24556baho" path="res://assets/sounds/collect.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://d3d2cduf7acwi" path="res://assets/sounds/collect_bonus.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://dm2fam4paq4p8" path="res://assets/sounds/dash.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://c72cpsnb5svch" path="res://assets/sounds/difficulty.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://pwoj2muvuvfj" path="res://assets/sounds/enemy_die.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://dd3ytgyiop44p" path="res://assets/sounds/expire.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://c4igu8mn7g6wd" path="res://assets/sounds/explode.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://cf62uyghyfq0x" path="res://assets/sounds/heal.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://bfdavl0bewvoh" path="res://assets/sounds/hurt.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://dexfniw821m3s" path="res://assets/sounds/intro.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://ddoijjeq6kovn" path="res://assets/sounds/ka_ching.wav" id="16"]
+[ext_resource type="AudioStream" uid="uid://biyllfs3g6t2y" path="res://assets/sounds/land.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://2r3swfkpjtka" path="res://assets/sounds/lock_in.wav" id="18"]
+[ext_resource type="AudioStream" uid="uid://btcby656kun3a" path="res://assets/sounds/page.wav" id="19"]
+[ext_resource type="AudioStream" uid="uid://dk8sth0l7ka2c" path="res://assets/sounds/perk_off.wav" id="20"]
+[ext_resource type="AudioStream" uid="uid://b3myf46oxscqj" path="res://assets/sounds/perk_on.wav" id="21"]
+[ext_resource type="AudioStream" uid="uid://kw60536iss6y" path="res://assets/sounds/portal_open.wav" id="22"]
+[ext_resource type="AudioStream" uid="uid://dullduimcll75" path="res://assets/sounds/portal_travel.wav" id="23"]
+[ext_resource type="AudioStream" uid="uid://c0eedkwlkegtk" path="res://assets/sounds/saw.wav" id="24"]
+[ext_resource type="AudioStream" uid="uid://cu1bgqabho0ur" path="res://assets/sounds/shot.wav" id="25"]
+[ext_resource type="AudioStream" uid="uid://dj6jm84t6ge8w" path="res://assets/sounds/slam.wav" id="26"]
+[ext_resource type="AudioStream" uid="uid://7vmig2kwfanb" path="res://assets/sounds/squish_1.wav" id="27"]
+[ext_resource type="AudioStream" uid="uid://c5h8weriwyfbn" path="res://assets/sounds/squish_2.wav" id="28"]
+[ext_resource type="AudioStream" uid="uid://dogwm3712l7fr" path="res://assets/sounds/stage_clear.wav" id="29"]
+[ext_resource type="AudioStream" uid="uid://crscnvarsi1ix" path="res://assets/sounds/stage_end.wav" id="30"]
+[ext_resource type="AudioStream" uid="uid://b0khwul4c3ask" path="res://assets/sounds/star.wav" id="31"]
+[ext_resource type="AudioStream" uid="uid://baubefatnf4u2" path="res://assets/sounds/step_1.wav" id="32"]
+[ext_resource type="AudioStream" uid="uid://dj417xdv6cpx2" path="res://assets/sounds/step_2.wav" id="33"]
+[ext_resource type="AudioStream" uid="uid://dw06cyano1l11" path="res://assets/sounds/teleport.wav" id="34"]
+[ext_resource type="AudioStream" uid="uid://cbaexlhl0wqor" path="res://assets/sounds/tick.wav" id="35"]
+[ext_resource type="AudioStream" uid="uid://bqff8t6evey1y" path="res://assets/sounds/ticking.wav" id="36"]
+[ext_resource type="AudioStream" uid="uid://15y0mei2gxxv" path="res://assets/sounds/unlock_1.wav" id="37"]
+[ext_resource type="AudioStream" uid="uid://cncksddvwca78" path="res://assets/sounds/unlock_2.wav" id="38"]
+[ext_resource type="AudioStream" uid="uid://b3bstc83etb7i" path="res://assets/sounds/unlock_3.wav" id="39"]
+[ext_resource type="AudioStream" uid="uid://bt4638egj2b28" path="res://assets/sounds/warn.wav" id="40"]
+[ext_resource type="AudioStream" uid="uid://cw1c8v056b8wl" path="res://assets/sounds/win.wav" id="41"]
 
-
-[node name="Sfx" type="Node"]
+[node name="Sfx" type="Node" unique_id=880833200]
 script = ExtResource("1")
 
-[node name="alert" type="AudioStreamPlayer" parent="."]
+[node name="alert" type="AudioStreamPlayer" parent="." unique_id=1517697205]
 stream = ExtResource("2")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="ball" type="AudioStreamPlayer" parent="."]
+[node name="ball" type="AudioStreamPlayer" parent="." unique_id=1229930544]
 stream = ExtResource("3")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="chaotic" type="AudioStreamPlayer" parent="."]
+[node name="chaotic" type="AudioStreamPlayer" parent="." unique_id=171727819]
 stream = ExtResource("4")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="click" type="AudioStreamPlayer" parent="."]
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=64165760]
 stream = ExtResource("5")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="collect" type="AudioStreamPlayer" parent="."]
+[node name="collect" type="AudioStreamPlayer" parent="." unique_id=920152371]
 stream = ExtResource("6")
 volume_db = -3.0
 max_polyphony = 4
 
-[node name="collect_bonus" type="AudioStreamPlayer" parent="."]
+[node name="collect_bonus" type="AudioStreamPlayer" parent="." unique_id=356850273]
 stream = ExtResource("7")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="dash" type="AudioStreamPlayer" parent="."]
+[node name="dash" type="AudioStreamPlayer" parent="." unique_id=673278253]
 stream = ExtResource("8")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="difficulty" type="AudioStreamPlayer" parent="."]
+[node name="difficulty" type="AudioStreamPlayer" parent="." unique_id=421691027]
 stream = ExtResource("9")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="enemy_die" type="AudioStreamPlayer" parent="."]
+[node name="enemy_die" type="AudioStreamPlayer" parent="." unique_id=1405445358]
 stream = ExtResource("10")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="expire" type="AudioStreamPlayer" parent="."]
+[node name="expire" type="AudioStreamPlayer" parent="." unique_id=736138611]
 stream = ExtResource("11")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="explode" type="AudioStreamPlayer" parent="."]
+[node name="explode" type="AudioStreamPlayer" parent="." unique_id=1529937395]
 stream = ExtResource("12")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="heal" type="AudioStreamPlayer" parent="."]
+[node name="heal" type="AudioStreamPlayer" parent="." unique_id=1067357014]
 stream = ExtResource("13")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="hurt" type="AudioStreamPlayer" parent="."]
+[node name="hurt" type="AudioStreamPlayer" parent="." unique_id=856455827]
 stream = ExtResource("14")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="intro" type="AudioStreamPlayer" parent="."]
+[node name="intro" type="AudioStreamPlayer" parent="." unique_id=1064122420]
 stream = ExtResource("15")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="ka_ching" type="AudioStreamPlayer" parent="."]
+[node name="ka_ching" type="AudioStreamPlayer" parent="." unique_id=473507784]
 stream = ExtResource("16")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="land" type="AudioStreamPlayer" parent="."]
+[node name="land" type="AudioStreamPlayer" parent="." unique_id=2020996600]
 stream = ExtResource("17")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="lock_in" type="AudioStreamPlayer" parent="."]
+[node name="lock_in" type="AudioStreamPlayer" parent="." unique_id=1108457000]
 stream = ExtResource("18")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="page" type="AudioStreamPlayer" parent="."]
+[node name="page" type="AudioStreamPlayer" parent="." unique_id=254684691]
 stream = ExtResource("19")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="perk_off" type="AudioStreamPlayer" parent="."]
+[node name="perk_off" type="AudioStreamPlayer" parent="." unique_id=1690182341]
 stream = ExtResource("20")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="perk_on" type="AudioStreamPlayer" parent="."]
+[node name="perk_on" type="AudioStreamPlayer" parent="." unique_id=1765072458]
 stream = ExtResource("21")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="portal_open" type="AudioStreamPlayer" parent="."]
+[node name="portal_open" type="AudioStreamPlayer" parent="." unique_id=1117614543]
 stream = ExtResource("22")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="portal_travel" type="AudioStreamPlayer" parent="."]
+[node name="portal_travel" type="AudioStreamPlayer" parent="." unique_id=1642010756]
 stream = ExtResource("23")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="saw" type="AudioStreamPlayer" parent="."]
+[node name="saw" type="AudioStreamPlayer" parent="." unique_id=1071649674]
 stream = ExtResource("24")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="shot" type="AudioStreamPlayer" parent="."]
+[node name="shot" type="AudioStreamPlayer" parent="." unique_id=96610150]
 stream = ExtResource("25")
 volume_db = -3.0
 max_polyphony = 4
 
-[node name="slam" type="AudioStreamPlayer" parent="."]
+[node name="slam" type="AudioStreamPlayer" parent="." unique_id=1095091372]
 stream = ExtResource("26")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="squish_1" type="AudioStreamPlayer" parent="."]
+[node name="squish_1" type="AudioStreamPlayer" parent="." unique_id=984247895]
 stream = ExtResource("27")
 volume_db = -3.0
 max_polyphony = 4
 
-[node name="squish_2" type="AudioStreamPlayer" parent="."]
+[node name="squish_2" type="AudioStreamPlayer" parent="." unique_id=829626220]
 stream = ExtResource("28")
 volume_db = -3.0
 max_polyphony = 4
 
-[node name="stage_clear" type="AudioStreamPlayer" parent="."]
+[node name="stage_clear" type="AudioStreamPlayer" parent="." unique_id=737785938]
 stream = ExtResource("29")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="stage_end" type="AudioStreamPlayer" parent="."]
+[node name="stage_end" type="AudioStreamPlayer" parent="." unique_id=1437723263]
 stream = ExtResource("30")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="star" type="AudioStreamPlayer" parent="."]
+[node name="star" type="AudioStreamPlayer" parent="." unique_id=1213144428]
 stream = ExtResource("31")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="step_1" type="AudioStreamPlayer" parent="."]
+[node name="step_1" type="AudioStreamPlayer" parent="." unique_id=1074614155]
 stream = ExtResource("32")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="step_2" type="AudioStreamPlayer" parent="."]
+[node name="step_2" type="AudioStreamPlayer" parent="." unique_id=52784862]
 stream = ExtResource("33")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="teleport" type="AudioStreamPlayer" parent="."]
+[node name="teleport" type="AudioStreamPlayer" parent="." unique_id=711867405]
 stream = ExtResource("34")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="tick" type="AudioStreamPlayer" parent="."]
+[node name="tick" type="AudioStreamPlayer" parent="." unique_id=1387880502]
 stream = ExtResource("35")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="ticking" type="AudioStreamPlayer" parent="."]
+[node name="ticking" type="AudioStreamPlayer" parent="." unique_id=2032406761]
 stream = ExtResource("36")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="unlock_1" type="AudioStreamPlayer" parent="."]
+[node name="unlock_1" type="AudioStreamPlayer" parent="." unique_id=889568217]
 stream = ExtResource("37")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="unlock_2" type="AudioStreamPlayer" parent="."]
+[node name="unlock_2" type="AudioStreamPlayer" parent="." unique_id=1665718967]
 stream = ExtResource("38")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="unlock_3" type="AudioStreamPlayer" parent="."]
+[node name="unlock_3" type="AudioStreamPlayer" parent="." unique_id=490402586]
 stream = ExtResource("39")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="warn" type="AudioStreamPlayer" parent="."]
+[node name="warn" type="AudioStreamPlayer" parent="." unique_id=51269073]
 stream = ExtResource("40")
 volume_db = -3.0
-max_polyphony = 1
 
-[node name="win" type="AudioStreamPlayer" parent="."]
+[node name="win" type="AudioStreamPlayer" parent="." unique_id=267581084]
 stream = ExtResource("41")
 volume_db = -3.0
-max_polyphony = 1
-
-

@@ -41,3 +41,12 @@ func _next() -> void:
 		Sfx.play("page")
 		Sfx.play("alert")
 		_show_page()
+func _process(_delta: float) -> void:
+	var pages: Control = $Pages
+	pages.material.set_shader_parameter("pixel_size", randf_range(1.0, 3.0))
+	pages.material.set_shader_parameter("bulge", randf_range(0.0, 0.08))
+	pages.pivot_offset = pages.size / 2.0
+	pages.scale = Vector2(1.1, 1.1)
+	pages.rotation_degrees = randf_range(-0.1, 0.1)
+	var mouse = get_viewport().get_mouse_position() - Vector2(240, 180)
+	pages.position = -mouse / 100.0

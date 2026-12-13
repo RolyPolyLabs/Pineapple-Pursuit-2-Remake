@@ -4,6 +4,7 @@ extends Node
 @export var arena_scene: PackedScene
 @export var defend_arena_scene: PackedScene
 @export var last_stand_arena_scene: PackedScene
+@export var chaos_arena_scene: PackedScene
 @onready var screens: CanvasLayer = $Screens
 @onready var hud: CanvasLayer = $HUD
 var screen := ""
@@ -36,6 +37,8 @@ func start_stage() -> void:
 			scene = defend_arena_scene
 		"Last Stand":
 			scene = last_stand_arena_scene
+		"Chaos":
+			scene = chaos_arena_scene
 	var a: Arena = scene.instantiate()
 	a.finished.connect(_on_stage_finished, CONNECT_DEFERRED)
 	a.player_died.connect(_on_player_died)

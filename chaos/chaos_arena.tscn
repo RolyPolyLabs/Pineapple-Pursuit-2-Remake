@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bpjmme22ktt1t"]
+
+[ext_resource type="PackedScene" uid="uid://wjddddrvckyq" path="res://arena/arena.tscn" id="1_cc1bu"]
+[ext_resource type="Script" uid="uid://b750ncv11jmky" path="res://chaos/chaos_arena.gd" id="2_jbx22"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="2_pr8sb"]
+[ext_resource type="Resource" path="res://powerups/minigun.tres" id="3_c43ph"]
+[ext_resource type="PackedScene" path="res://enemies/rocket.tscn" id="4_buama"]
+[ext_resource type="Shader" uid="uid://bj6v34xyodi68" path="res://shaders/mirror.gdshader" id="5_17xi4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_buama"]
+shader = ExtResource("5_17xi4")
+
+[node name="Arena" unique_id=1351350809 instance=ExtResource("1_cc1bu")]
+script = ExtResource("2_jbx22")
+rules = Array[String](["double speed", "giant enemies", "tiny hero", "ice floor", "slow motion", "rapid fire", "earthquake", "star shower", "swarm", "mirror world", "nuke rain"])
+rapid_fire_powerup = ExtResource("3_c43ph")
+nuke_scene = ExtResource("4_buama")
+nuke_every = 10
+
+[node name="ChaosTimer" type="Timer" parent="." index="8" unique_id=1399993509]
+wait_time = 12.0
+autostart = true
+
+[node name="CountdownTimer" type="Timer" parent="." index="9" unique_id=1503942638]
+ignore_time_scale = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="10" unique_id=1992261235]
+
+[node name="RuleLabel" type="Label" parent="CanvasLayer" index="0" unique_id=1760440209]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_pr8sb")
+horizontal_alignment = 1
+
+[node name="Mirror" type="CanvasLayer" parent="." index="11" unique_id=1946046567]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Mirror" index="0" unique_id=1918430085]
+material = SubResource("ShaderMaterial_buama")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="timeout" from="ChaosTimer" to="." method="_on_chaos_timer_timeout"]
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]

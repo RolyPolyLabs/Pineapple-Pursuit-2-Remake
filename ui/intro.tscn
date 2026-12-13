@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://r7achwrf7soi"]
+
+[ext_resource type="Texture2D" uid="uid://ggtta3u7qgpg" path="res://assets/intro/Credits_1.jpg" id="1_4v4r4"]
+[ext_resource type="Script" uid="uid://b0nsij1ykuvdu" path="res://ui/intro.gd" id="1_g4cid"]
+[ext_resource type="Texture2D" uid="uid://b5wslwilug8no" path="res://assets/intro/logo_svg.svg" id="2_8k8jw"]
+[ext_resource type="Texture2D" uid="uid://c3ag42jlurle8" path="res://assets/intro/Credits_2.jpg" id="3_scu43"]
+[ext_resource type="Texture2D" uid="uid://2wg1chsn8wup" path="res://assets/intro/Credits_3.jpg" id="4_scu43"]
+[ext_resource type="Shader" uid="uid://pmuq1w0k6rb5" path="res://shaders/pixelate.gdshader" id="6_j68jg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3sa4d"]
+shader = ExtResource("6_j68jg")
+shader_parameter/pixel_size = 1.0
+
+[node name="Intro" type="Control" unique_id=819106380]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g4cid")
+
+[node name="Black" type="ColorRect" parent="." unique_id=1804839275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Chaotic" type="TextureRect" parent="." unique_id=688118671]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 720.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("1_4v4r4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1158532192]
+position = Vector2(232, 168)
+texture = ExtResource("2_8k8jw")
+
+[node name="Fatismo" type="TextureRect" parent="." unique_id=1994605072]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 720.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_scu43")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Presents" type="TextureRect" parent="." unique_id=135857104]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 720.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_scu43")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pixelate" type="ColorRect" parent="." unique_id=1897107038]
+material = SubResource("ShaderMaterial_3sa4d")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

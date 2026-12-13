@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://da32sslg1g734" path="res://assets/ui/modes/Defend mode art.png" id="7_ul26n"]
 [ext_resource type="Texture2D" uid="uid://ddl352mr7hyvd" path="res://assets/ui/modes/Last Stand mode art.png" id="8_s4khr"]
 [ext_resource type="Texture2D" uid="uid://be3ktkfe1c22o" path="res://assets/ui/buttons/play.png" id="8_ul26n"]
+[ext_resource type="Texture2D" uid="uid://c0oiam18jo4dl" path="res://assets/ui/modes/Chaos mode art.png" id="9_fo36p"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 resource_local_to_scene = true
@@ -173,6 +174,44 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 11
 text = "Defend yourself againts hordes of enemies"
+horizontal_alignment = 1
+
+[node name="Chaos" type="Node2D" parent="Modes" unique_id=1980107432]
+
+[node name="Sprite2D" type="Sprite2D" parent="Modes/Chaos" unique_id=356479734]
+position = Vector2(0, -16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_fo36p")
+
+[node name="Game Name" type="Label" parent="Modes/Chaos" unique_id=22010773]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 87.5
+offset_right = 192.0
+offset_bottom = 136.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+text = "Chaos"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Modes/Chaos" unique_id=1803285876]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = 109.5
+offset_right = 340.0
+offset_bottom = 158.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 11
+text = "The normal game but with wacky (Powerups?)"
 horizontal_alignment = 1
 
 [node name="Play" type="TextureButton" parent="." unique_id=1937830481]

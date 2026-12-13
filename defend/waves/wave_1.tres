@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dque6sftq7mae" path="res://defend/wave_data.gd" id="1_caxwb"]
 [ext_resource type="Script" uid="uid://dvv7whh38xyua" path="res://defend/wave_enemy.gd" id="1_ixg11"]
 [ext_resource type="PackedScene" path="res://enemies/chomper.tscn" id="2_hukl7"]
-[ext_resource type="PackedScene" path="res://enemies/bomb.tscn" id="3_c62qs"]
+[ext_resource type="PackedScene" uid="uid://cd1nniif01y22" path="res://enemies/bomb.tscn" id="3_c62qs"]
 
 [sub_resource type="Resource" id="Resource_c62qs"]
 script = ExtResource("1_ixg11")

@@ -1,43 +1,58 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://bfbusmu7in863"]
 
-[ext_resource type="Script" path="res://ui/game_over.gd" id="1"]
-[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/glow.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/ui/game_over.png" id="4"]
-[ext_resource type="FontFile" path="res://assets/fonts/score.fnt" id="5"]
-[ext_resource type="FontFile" path="res://assets/fonts/quarky.fnt" id="6"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/replay.png" id="7"]
-[ext_resource type="Script" path="res://ui/menu_button.gd" id="8"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/menu.png" id="9"]
+[ext_resource type="Script" uid="uid://bxtuc1148enjx" path="res://ui/game_over.gd" id="1"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://eobsl07pf4dq" path="res://assets/ui/glow.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bvc1w8bmki34c" path="res://assets/ui/game_over.png" id="4"]
+[ext_resource type="FontFile" uid="uid://bkdwd3uyw0t6y" path="res://assets/fonts/score.fnt" id="5"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="6"]
+[ext_resource type="Texture2D" uid="uid://b24h781qg70km" path="res://assets/ui/buttons/replay.png" id="7"]
+[ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://bj3t12ss1x2kh" path="res://assets/ui/buttons/menu.png" id="9"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 shader = ExtResource("2")
+shader_parameter/hue = 0.0
 shader_parameter/brightness = 1.0
+shader_parameter/grey = 0.0
 
 [sub_resource type="ShaderMaterial" id="s2"]
 resource_local_to_scene = true
 shader = ExtResource("2")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
 
 [sub_resource type="ShaderMaterial" id="s3"]
 resource_local_to_scene = true
 shader = ExtResource("2")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
 
-[node name="GameOver" type="Control"]
+[node name="GameOver" type="Control" unique_id=1399904733]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Dark" type="ColorRect" parent="."]
+[node name="Dark" type="ColorRect" parent="." unique_id=652308279]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="Glow" type="TextureRect" parent="."]
+[node name="Glow" type="TextureRect" parent="." unique_id=1931099038]
+modulate = Color(1, 1, 1, 0.14)
+material = SubResource("s1")
+layout_mode = 0
 offset_left = 28.0
 offset_top = 122.0
 offset_right = 452.0
@@ -47,10 +62,9 @@ mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
-modulate = Color(1, 1, 1, 0.14)
-material = SubResource("s1")
 
-[node name="Heading" type="TextureRect" parent="."]
+[node name="Heading" type="TextureRect" parent="." unique_id=315940680]
+layout_mode = 0
 offset_left = 124.0
 offset_top = 65.0
 offset_right = 356.0
@@ -61,32 +75,33 @@ texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Score" type="Label" parent="."]
+[node name="Score" type="Label" parent="." unique_id=2062547850]
+layout_mode = 0
 offset_left = 10.0
 offset_top = 143.0
 offset_right = 470.0
 offset_bottom = 193.0
-mouse_filter = 2
 theme_override_fonts/font = ExtResource("5")
 theme_override_font_sizes/font_size = 36
 text = "0$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Best" type="Label" parent="."]
+[node name="Best" type="Label" parent="." unique_id=1571304090]
+layout_mode = 0
 offset_left = 10.0
 offset_top = 184.0
 offset_right = 470.0
 offset_bottom = 224.0
-mouse_filter = 2
 theme_override_fonts/font = ExtResource("6")
 theme_override_font_sizes/font_size = 18
 text = "best:0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Replay" type="TextureButton" parent="."]
+[node name="Replay" type="TextureButton" parent="." unique_id=485799512]
 material = SubResource("s2")
+layout_mode = 0
 offset_left = 188.0
 offset_top = 242.0
 offset_right = 292.0
@@ -95,8 +110,9 @@ texture_normal = ExtResource("7")
 stretch_mode = 3
 script = ExtResource("8")
 
-[node name="Menu" type="TextureButton" parent="."]
+[node name="Menu" type="TextureButton" parent="." unique_id=1867314354]
 material = SubResource("s3")
+layout_mode = 0
 offset_left = 202.0
 offset_top = 276.0
 offset_right = 278.0

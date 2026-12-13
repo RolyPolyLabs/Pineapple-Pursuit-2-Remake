@@ -80,10 +80,11 @@ func _show_wave_label() -> void:
 	fade.tween_property(label, "modulate:a", 0.0, 0.5)
 
 
-func _send_enemy() -> void:
+func _send_enemy() -> Enemy:
 	var enemy: Enemy = queue.pop_back().instantiate()
 	enemy.position = enemy.start_position()
 	entities.add_child(enemy)
+	return enemy
 
 
 # --- Timers (these replace the normal arena's versions) ------------------------

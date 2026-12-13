@@ -1,38 +1,44 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://d1bwxmy6dpmme"]
 
-[ext_resource type="Script" path="res://ui/stage_map.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/ui/dot_done.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/dot_next.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/ui/dot_final.png" id="4"]
+[ext_resource type="Script" uid="uid://c6asdexcakii2" path="res://ui/stage_map.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dy3svvfbd0n47" path="res://assets/ui/dot_done.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://2xqkdsbjdax1" path="res://assets/ui/dot_next.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dcgyes44n2hwv" path="res://assets/ui/dot_final.png" id="4"]
 [ext_resource type="SpriteFrames" path="res://heroes/fresh_frames.tres" id="5"]
-[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="6"]
-[ext_resource type="Texture2D" path="res://assets/ui/buttons/continue.png" id="7"]
-[ext_resource type="Script" path="res://ui/menu_button.gd" id="8"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="6"]
+[ext_resource type="Texture2D" uid="uid://ckyhustqxqwom" path="res://assets/ui/buttons/continue.png" id="7"]
+[ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="8"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 resource_local_to_scene = true
 shader = ExtResource("6")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
 
-[node name="StageMap" type="Control"]
+[node name="StageMap" type="Control" unique_id=376985768]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 dot_done = ExtResource("2")
 dot_next = ExtResource("3")
 dot_final = ExtResource("4")
 
-[node name="Dots" type="Node2D" parent="."]
+[node name="Dots" type="Node2D" parent="." unique_id=163622188]
 position = Vector2(240, 188)
 
-[node name="Hero" type="AnimatedSprite2D" parent="."]
+[node name="Hero" type="AnimatedSprite2D" parent="." unique_id=984960717]
 position = Vector2(240, 116)
 sprite_frames = ExtResource("5")
 animation = &"idle"
 
-[node name="Continue" type="TextureButton" parent="."]
+[node name="Continue" type="TextureButton" parent="." unique_id=1887322179]
 material = SubResource("s1")
+layout_mode = 0
 offset_left = 173.0
 offset_top = 230.0
 offset_right = 307.0

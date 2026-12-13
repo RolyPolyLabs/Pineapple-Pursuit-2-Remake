@@ -3,14 +3,21 @@ extends Node
 
 @onready var menu: AudioStreamPlayer = $Menu
 @onready var battle: AudioStreamPlayer = $Battle
+@onready var intro: AudioStreamPlayer = $Intro
+
 var _pitch := 0.0
 var _screen := ""
 
 func set_screen(screen: String) -> void:
 	_screen = screen
-	var want = battle if screen in ["Title", "Unlocks", "Playing", "GameOver", "Paused"] else menu
-	var other = menu if want == battle else battle
-	other.stop()
+	var want = menu
+	if screen == "Intro":
+		want = intro
+	elif screen in ["Title", "Unlocks", "Playing", "GameOver"]:
+		want = battle
+	for p: AudioStreamPlayer in [menu, battle, intro]:
+		if p != want:
+			p.stop()
 	if not want.playing:
 		want.play()
 

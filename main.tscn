@@ -7,18 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://c7d08rgy1wibs" path="res://last_stand/last_stand_arena.tscn" id="3_ryguw"]
 [ext_resource type="AudioStream" uid="uid://b1wku7w48bc8v" path="res://assets/music/menu.wav" id="4"]
 [ext_resource type="AudioStream" uid="uid://bpfemqirf3d40" path="res://assets/music/battle.wav" id="5"]
+[ext_resource type="PackedScene" uid="uid://bpjmme22ktt1t" path="res://chaos/chaos_arena.tscn" id="5_kq58d"]
 [ext_resource type="Script" uid="uid://b7ucslyy5pdve" path="res://ui/menu_background.gd" id="6"]
 [ext_resource type="Texture2D" uid="uid://cusixb70r8sts" path="res://assets/ui/backdrop.png" id="7"]
 [ext_resource type="Shader" uid="uid://bcsvvdpshqcu" path="res://shaders/swirl.gdshader" id="8"]
 [ext_resource type="Texture2D" uid="uid://cqiyyid0fcfw1" path="res://assets/ui/spiral.png" id="9"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://ui/story.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://cg2xgg42ugoja" path="res://ui/story.tscn" id="11"]
 [ext_resource type="PackedScene" uid="uid://chm3xuyv1bkgr" path="res://ui/title.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://ui/unlocks.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://ui/hero_select.tscn" id="14"]
 [ext_resource type="PackedScene" path="res://ui/perk_select.tscn" id="15"]
-[ext_resource type="PackedScene" path="res://ui/game_over.tscn" id="16"]
-[ext_resource type="PackedScene" path="res://ui/stage_map.tscn" id="17"]
+[ext_resource type="PackedScene" uid="uid://bfbusmu7in863" path="res://ui/game_over.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://d1bwxmy6dpmme" path="res://ui/stage_map.tscn" id="17"]
 [ext_resource type="PackedScene" path="res://ui/loop_win.tscn" id="18"]
 [ext_resource type="Script" uid="uid://wl4lu7hj0ta3" path="res://ui/menu_crosshair.gd" id="19"]
 [ext_resource type="Texture2D" uid="uid://doi70sep5ihrn" path="res://assets/ui/crosshair.png" id="20"]
@@ -53,6 +54,7 @@ script = ExtResource("1")
 arena_scene = ExtResource("2")
 defend_arena_scene = ExtResource("2_82xsv")
 last_stand_arena_scene = ExtResource("3_ryguw")
+chaos_arena_scene = ExtResource("5_kq58d")
 
 [node name="Music" type="Node" parent="." unique_id=1223094691]
 process_mode = 3
@@ -63,6 +65,10 @@ stream = ExtResource("4")
 
 [node name="Battle" type="AudioStreamPlayer" parent="Music" unique_id=2073238835]
 stream = ExtResource("5")
+
+[node name="Intro" type="AudioStreamPlayer" parent="Music" unique_id=143415574]
+stream = ExtResource("4")
+pitch_scale = 0.3
 
 [node name="MenuBackground" type="CanvasLayer" parent="." unique_id=1120599691]
 layer = -5
@@ -90,8 +96,6 @@ layer = 10
 
 [node name="Story" parent="Screens" unique_id=1472956916 instance=ExtResource("11")]
 visible = false
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Title" parent="Screens" unique_id=2099263068 instance=ExtResource("12")]
 visible = false
@@ -113,13 +117,9 @@ grow_vertical = 2
 
 [node name="GameOver" parent="Screens" unique_id=973294779 instance=ExtResource("16")]
 visible = false
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="StageMap" parent="Screens" unique_id=1101585900 instance=ExtResource("17")]
 visible = false
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="LoopWin" parent="Screens" unique_id=1392190222 instance=ExtResource("18")]
 visible = false
