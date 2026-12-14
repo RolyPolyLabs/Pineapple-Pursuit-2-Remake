@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://be3ktkfe1c22o" path="res://assets/ui/buttons/play.png" id="4"]
 [ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="5"]
 [ext_resource type="Texture2D" uid="uid://jq8rfx2cmm60" path="res://assets/ui/buttons/unlocks.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bdfd0smjk65a2" path="res://assets/ui/buttons/scores.png" id="7_w65fh"]
 
 [sub_resource type="ShaderMaterial" id="s1"]
 resource_local_to_scene = true
@@ -15,6 +16,13 @@ shader_parameter/brightness = 0.0
 shader_parameter/grey = 0.0
 
 [sub_resource type="ShaderMaterial" id="s2"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w65fh"]
 resource_local_to_scene = true
 shader = ExtResource("3")
 shader_parameter/hue = 0.0
@@ -64,5 +72,17 @@ texture_normal = ExtResource("6")
 stretch_mode = 3
 script = ExtResource("5")
 
+[node name="Scores" type="TextureButton" parent="." unique_id=1652084514]
+material = SubResource("ShaderMaterial_w65fh")
+layout_mode = 0
+offset_left = 178.0
+offset_top = 268.0
+offset_right = 302.0
+offset_bottom = 296.0
+texture_normal = ExtResource("7_w65fh")
+stretch_mode = 3
+script = ExtResource("5")
+
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Unlocks" to="." method="_on_unlocks_pressed"]
+[connection signal="pressed" from="Scores" to="." method="_on_scores_pressed"]

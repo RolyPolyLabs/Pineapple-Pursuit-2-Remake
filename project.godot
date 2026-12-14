@@ -23,6 +23,7 @@ config/icon="res://icon.png"
 
 Sfx="*res://game/sfx.tscn"
 Game="*res://game/game.tscn"
+CheddaBoards="*uid://cutg827n3uxvt"
 
 [display]
 
@@ -34,7 +35,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/cheddaboards/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [input]
 

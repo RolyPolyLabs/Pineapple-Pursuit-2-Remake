@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://ssbhv4a6a6sa"]
+
+[ext_resource type="Script" uid="uid://dkspjnars4fii" path="res://ui/leaderboard.gd" id="1_143yq"]
+[ext_resource type="FontFile" uid="uid://pwajf8y5bhds" path="res://assets/fonts/quarky.fnt" id="2_wvlxr"]
+[ext_resource type="Shader" uid="uid://bvb8autcvs33b" path="res://shaders/colour.gdshader" id="3_r3wwd"]
+[ext_resource type="Texture2D" uid="uid://boaw6j3gbf0we" path="res://assets/ui/buttons/next.png" id="4_r3wwd"]
+[ext_resource type="Script" uid="uid://cyt55o1b3w14w" path="res://ui/menu_button.gd" id="5_j7j2d"]
+[ext_resource type="Texture2D" uid="uid://vwmnyxw4ybhi" path="res://assets/ui/buttons/previous.png" id="6_j4qs1"]
+[ext_resource type="Texture2D" uid="uid://bvc8jvusk8p33" path="res://assets/ui/buttons/back.png" id="7_j7j2d"]
+[ext_resource type="Texture2D" uid="uid://dix2ggdjleb71" path="res://assets/ui/buttons/save.png" id="8_k5xrk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4tbto"]
+font = ExtResource("2_wvlxr")
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5xrk"]
+font = ExtResource("2_wvlxr")
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7j2d"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j7j2d"]
+resource_local_to_scene = true
+shader = ExtResource("3_r3wwd")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_70cd2"]
+resource_local_to_scene = true
+shader = ExtResource("3_r3wwd")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k5xrk"]
+resource_local_to_scene = true
+shader = ExtResource("3_r3wwd")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4m81v"]
+resource_local_to_scene = true
+shader = ExtResource("3_r3wwd")
+shader_parameter/hue = 0.0
+shader_parameter/brightness = 0.0
+shader_parameter/grey = 0.0
+
+[node name="Leaderboard" type="Control" unique_id=1251348330]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_143yq")
+row_style = SubResource("LabelSettings_4tbto")
+me_style = SubResource("LabelSettings_k5xrk")
+cell_box = SubResource("StyleBoxFlat_j7j2d")
+
+[node name="ModeName" type="Label" parent="." unique_id=1169198649]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="Table" type="GridContainer" parent="." unique_id=1130529787]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 2
+columns = 3
+
+[node name="Status" type="Label" parent="." unique_id=767017840]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureButton" parent="." unique_id=197419259]
+material = SubResource("ShaderMaterial_j7j2d")
+layout_mode = 0
+offset_left = 314.0
+offset_top = 332.0
+offset_right = 438.0
+offset_bottom = 360.0
+texture_normal = ExtResource("4_r3wwd")
+stretch_mode = 3
+script = ExtResource("5_j7j2d")
+
+[node name="Left" type="TextureButton" parent="." unique_id=896252555]
+material = SubResource("ShaderMaterial_70cd2")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -28.0
+offset_right = 62.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("6_j4qs1")
+stretch_mode = 3
+script = ExtResource("5_j7j2d")
+
+[node name="Back" type="TextureButton" parent="." unique_id=815472552]
+material = SubResource("ShaderMaterial_k5xrk")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -206.0
+offset_top = -28.0
+offset_right = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("7_j7j2d")
+stretch_mode = 3
+script = ExtResource("5_j7j2d")
+
+[node name="NameBox" type="LineEdit" parent="." unique_id=1536819430]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -122.625
+offset_top = -59.0
+offset_right = 122.625
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_wvlxr")
+placeholder_text = "your name"
+alignment = 1
+max_length = 14
+
+[node name="Apply" type="TextureButton" parent="." unique_id=1281173476]
+material = SubResource("ShaderMaterial_4m81v")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 117.0
+offset_top = -57.0
+offset_right = 241.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("8_k5xrk")
+stretch_mode = 3
+script = ExtResource("5_j7j2d")
+
+[connection signal="pressed" from="Right" to="." method="_on_right_pressed"]
+[connection signal="pressed" from="Left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="text_submitted" from="NameBox" to="." method="_on_name_box_text_submitted"]
+[connection signal="pressed" from="Apply" to="." method="_on_save_pressed"]

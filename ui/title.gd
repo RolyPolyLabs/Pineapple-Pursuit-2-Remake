@@ -10,3 +10,7 @@ func _on_play_pressed() -> void:
 
 func _on_unlocks_pressed() -> void:
 	main.go_to("Unlocks")
+
+
+func _on_scores_pressed() -> void:
+	main.go_to("Leaderboard")

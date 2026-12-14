@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://chm3xuyv1bkgr" path="res://ui/title.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://ui/unlocks.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://ui/hero_select.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://ssbhv4a6a6sa" path="res://ui/leaderboard.tscn" id="14_seu75"]
 [ext_resource type="PackedScene" path="res://ui/perk_select.tscn" id="15"]
 [ext_resource type="PackedScene" uid="uid://bfbusmu7in863" path="res://ui/game_over.tscn" id="16"]
 [ext_resource type="PackedScene" uid="uid://d1bwxmy6dpmme" path="res://ui/stage_map.tscn" id="17"]
@@ -93,6 +94,9 @@ texture = ExtResource("9")
 
 [node name="Screens" type="CanvasLayer" parent="." unique_id=65580786]
 layer = 10
+
+[node name="Leaderboard" parent="Screens" unique_id=1251348330 instance=ExtResource("14_seu75")]
+visible = false
 
 [node name="Story" parent="Screens" unique_id=1472956916 instance=ExtResource("11")]
 visible = false
